@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  * neutral (Free, Draft), dither = waiting or locked (Pending, Locked).
  */
 export const badgeVariants = cva(
-  "inline-flex h-6 items-center gap-1.5 whitespace-nowrap rounded-sm px-2 text-xs font-medium [&_svg]:size-3.5 [&_svg]:shrink-0",
+  "inline-flex h-6 items-center gap-1.5 whitespace-nowrap rounded-sm px-2 text-[13px] font-medium [&_svg]:size-3.5 [&_svg]:shrink-0",
   {
     variants: {
       tone: {

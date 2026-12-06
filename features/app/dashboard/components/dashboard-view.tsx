@@ -1,130 +1,158 @@
-import Image from "next/image";
 import Link from "next/link";
-import { Suspense } from "react";
-import { SignOutForm } from "@/features/shared/auth/components/sign-out-form";
-import { requireMember } from "@/features/shared/auth/data";
+import type { ReactNode } from "react";
+import type { CurrentUser } from "@/features/shared/auth/model";
 import { Mascot } from "@/features/shared/brand/components/mascot";
-import { Wordmark } from "@/features/shared/brand/components/wordmark";
 import { Badge } from "@/features/shared/ui/badge";
-import {
-  DetailList,
-  DetailRow,
-  Panel,
-  PanelBody,
-  PanelHeader,
-} from "@/features/shared/ui/panel";
-import { Skeleton } from "@/features/shared/ui/skeleton";
+import { buttonVariants } from "@/features/shared/ui/button";
 import { StateNotice } from "@/features/shared/ui/state-notice";
+import { brokerName, type MembershipStatus } from "../model";
 
-// Velour's members and payments are in the Philippines (PayMongo, PHP).
-const memberSinceFormat = new Intl.DateTimeFormat("en", {
-  dateStyle: "long",
-  timeZone: "Asia/Manila",
-});
+type DashboardViewProps = { user: CurrentUser; status: MembershipStatus };
+
+export function DashboardView({ user, status }: DashboardViewProps) {
+  return (
+    <div className="grid gap-10 sm:gap-12">
+      <div className="flex items-center gap-5">
+        <Mascot size={64} blink className="shrink-0" />
+        <div className="min-w-0">
+          <h1 className="text-3xl font-semibold break-words text-balance sm:text-4xl">
+            Hello, {user.displayName}
+          </h1>
+          <p className="mt-2 text-ink-2">Where your membership stands today.</p>
+        </div>
+      </div>
+
+      {status.ok ? (
+        <StatusLedger status={status} />
+      ) : (
+        <StateNotice
+          kind="error"
+          title="Your membership status couldn’t be loaded"
+          actions={
+            <Link
+              href="/dashboard"
+              className={buttonVariants({ variant: "secondary", size: "sm" })}
+            >
+              Try again
+            </Link>
+          }
+        >
+          Velour couldn&rsquo;t reach its database. Wait a moment, then try
+          again.
+        </StateNotice>
+      )}
+    </div>
+  );
+}
+
+function StatusLedger({
+  status,
+}: {
+  status: Extract<MembershipStatus, { ok: true }>;
+}) {
+  const { broker, premium } = status;
+
+  return (
+    <ul
+      aria-label="Membership status"
+      className="grid border-y border-line sm:grid-cols-[10rem_minmax(0,1fr)_auto_auto] sm:gap-x-6"
+    >
+      {broker === null ? (
+        <StatusRow
+          label="Broker account"
+          badge={<Badge tone="dither">Not linked</Badge>}
+          action={<RowAction href="/brokers">View</RowAction>}
+        >
+          No broker account linked yet.
+        </StatusRow>
+      ) : broker.status === "active" ? (
+        <StatusRow
+          label="Broker account"
+          badge={<Badge tone="solid">Linked</Badge>}
+          action={<RowAction href="/brokers">View</RowAction>}
+        >
+          Your {brokerName(broker.broker)} account is linked.
+        </StatusRow>
+      ) : broker.status === "pending" ? (
+        <StatusRow
+          label="Broker account"
+          badge={<Badge tone="dither">Checking</Badge>}
+          action={<RowAction href="/brokers">View</RowAction>}
+        >
+          The Velour team is checking your {brokerName(broker.broker)} account.
+        </StatusRow>
+      ) : (
+        <StatusRow
+          label="Broker account"
+          badge={<Badge tone="outline">Removed</Badge>}
+          action={<RowAction href="/brokers">Link account</RowAction>}
+        >
+          Your {brokerName(broker.broker)} link was removed. Link another
+          account to continue.
+        </StatusRow>
+      )}
+
+      {/* Free-library eligibility is still an open decision (docs/claude.md), so this row takes no side. */}
+      <StatusRow
+        label="Library"
+        badge={<Badge tone="dither">Not open yet</Badge>}
+      >
+        Lessons, guides and notes open here in a later update.
+      </StatusRow>
+
+      {premium === "active" ? (
+        <StatusRow label="Premium" badge={<Badge tone="solid">Active</Badge>}>
+          Premium materials are yours. Nothing to renew.
+        </StatusRow>
+      ) : (
+        <StatusRow
+          label="Premium"
+          badge={<Badge tone="outline">Not active</Badge>}
+          action={<RowAction href="/premium">View</RowAction>}
+        >
+          Deeper materials for a one-time payment.
+        </StatusRow>
+      )}
+    </ul>
+  );
+}
+
+type StatusRowProps = {
+  label: string;
+  badge: ReactNode;
+  action?: ReactNode;
+  children: ReactNode;
+};
 
 /**
- * First signed-in page, so Discord sign-in can be tested end to end.
- * Phase 5 replaces the header with the app shell and grows this into the dashboard.
+ * One line of the ledger. From sm up the rows share one grid (subgrid), so labels,
+ * badges and actions line up; on phones each row stacks label, sentence, then
+ * badge and action side by side.
  */
-export function DashboardView() {
+function StatusRow({ label, badge, action, children }: StatusRowProps) {
   return (
-    <div className="min-h-dvh">
-      <header className="px-4 sm:px-8">
-        <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-6 border-b border-line">
-          <Link
-            href="/dashboard"
-            aria-label="Velour dashboard"
-            className="rounded-sm"
-          >
-            <Wordmark />
-          </Link>
-          <SignOutForm />
-        </div>
-      </header>
-
-      <main id="main" className="px-4 pb-24 sm:px-8">
-        <div className="mx-auto max-w-6xl pt-12 sm:pt-16">
-          {/* Reads the session, so it streams in behind the static header. */}
-          <Suspense fallback={<DashboardSkeleton />}>
-            <DashboardContent />
-          </Suspense>
-        </div>
-      </main>
-    </div>
-  );
-}
-
-async function DashboardContent() {
-  const user = await requireMember("/dashboard");
-
-  return (
-    <div className="grid gap-10">
-      <h1 className="text-3xl font-semibold sm:text-4xl">
-        Hello, {user.displayName}
-      </h1>
-
-      <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
-        <Panel aria-labelledby="account-title">
-          <PanelHeader
-            title={<span id="account-title">Your account</span>}
-            description="From your Discord sign-in."
-          />
-          <PanelBody className="py-1">
-            <DetailList>
-              <DetailRow label="Discord">
-                <span className="inline-flex items-center gap-3">
-                  {user.avatarUrl ? (
-                    <Image
-                      src={user.avatarUrl}
-                      alt=""
-                      width={32}
-                      height={32}
-                      className="size-8 rounded-md border border-line"
-                    />
-                  ) : (
-                    <span className="grid size-8 place-items-center rounded-md border border-line bg-raised">
-                      <Mascot size={16} />
-                    </span>
-                  )}
-                  {user.discordUsername ?? "Not shared yet"}
-                </span>
-              </DetailRow>
-              <DetailRow label="Display name">{user.displayName}</DetailRow>
-              <DetailRow label="Role">
-                <Badge tone={user.role === "admin" ? "solid" : "outline"}>
-                  {user.role === "admin" ? "Admin" : "Member"}
-                </Badge>
-              </DetailRow>
-              <DetailRow label="Member since">
-                <time dateTime={user.memberSince} className="tabular-nums">
-                  {memberSinceFormat.format(new Date(user.memberSince))}
-                </time>
-              </DetailRow>
-            </DetailList>
-          </PanelBody>
-        </Panel>
-
-        <StateNotice kind="locked" title="Broker linking isn't open yet">
-          You&rsquo;ll link your Bitunix, Errante or FPG account here to open
-          the library.
-        </StateNotice>
+    <li className="grid gap-2 border-b border-line py-5 last:border-b-0 sm:col-span-4 sm:grid-cols-subgrid sm:items-center sm:gap-y-0">
+      <span className="text-sm text-muted">{label}</span>
+      <p className="text-base text-ink">{children}</p>
+      <div className="mt-1 flex items-center justify-between gap-3 sm:contents">
+        <span className="sm:justify-self-start">{badge}</span>
+        <span className="sm:flex sm:min-h-9 sm:items-center sm:justify-self-end">
+          {action}
+        </span>
       </div>
-    </div>
+    </li>
   );
 }
 
-function DashboardSkeleton() {
+// Actions say "View" while Brokers and Premium aren't open; restore "Link account" and
+// "See premium" when Phases 6 and 8 ship those pages.
+function RowAction({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <div
-      className="grid gap-10"
-      aria-busy="true"
-      aria-label="Loading your dashboard"
+    <Link
+      href={href}
+      className={buttonVariants({ variant: "secondary", size: "sm" })}
     >
-      <Skeleton className="h-10 w-72" />
-      <div className="grid gap-6 lg:grid-cols-2">
-        <Skeleton className="h-72" />
-        <Skeleton className="h-40" />
-      </div>
-    </div>
+      {children}
+    </Link>
   );
 }

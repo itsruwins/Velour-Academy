@@ -1,6 +1,6 @@
 import "server-only";
 
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import type { CurrentUser } from "./model";
@@ -47,5 +47,12 @@ export async function requireMember(returnTo: string): Promise<CurrentUser> {
   const user = await getCurrentUser();
   if (!user) redirect(`/sign-in?next=${encodeURIComponent(returnTo)}`);
   if (user.status !== "active") redirect("/auth/disabled");
+  return user;
+}
+
+/** For admin pages: the member must also be an admin; anyone else gets a 404. */
+export async function requireAdmin(returnTo: string): Promise<CurrentUser> {
+  const user = await requireMember(returnTo);
+  if (user.role !== "admin") notFound();
   return user;
 }

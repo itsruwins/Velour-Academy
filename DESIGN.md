@@ -264,7 +264,7 @@ A two-ended grayscale with four grounds, four inks and two lines, each defined o
 
 ## Layout
 
-A single centered column capped at 72rem (1152px), with 16px gutters on mobile and 32px from the small breakpoint (640px). Content inside the column is left-aligned; reading blocks cap at 52 to 62ch, and hero copy at about 34rem. Vertical rhythm runs on a 4px base: 8px between a label and its control, 16px within a stack, 20px by 24px inside panels, 40px between hero blocks, and 64px between page sections, which are divided by a hairline rather than by a change of ground. Label/value data uses a spec-sheet grid: a 10rem label column beside the value from 640px up, stacked below that. Paired comparisons (light and dark specimens) sit two-up from 1024px. Pages take at least the dynamic viewport height.
+A single centered column capped at 72rem (1152px), with 16px gutters on mobile and 32px from the small breakpoint (640px). Content inside the column is left-aligned; reading blocks cap at 52 to 62ch, and hero copy at about 34rem. Vertical rhythm runs on a 4px base: 8px between a label and its control, 16px within a stack, 20px by 24px inside panels, 40px between hero blocks, and 64px between page sections, which are divided by a hairline rather than by a change of ground. Label/value data uses a spec-sheet grid: a 10rem label column beside the value from 640px up, stacked below that. Paired comparisons (light and dark specimens) sit two-up from 1024px. Pages take at least the dynamic viewport height. The signed-in member area narrows the column to 56rem (896px): header, tab row and content share its edges.
 
 ## Elevation & Depth
 
@@ -316,6 +316,9 @@ Plain and firm; the press is felt, not animated in.
 - **Style:** an 80px header inside the page column, closed by a hairline: the 20px wordmark (with its cat) at left as the home link, section anchors at right.
 - **Links:** 14px medium second ink, 32px apart, no underline; hover goes to full ink in 150ms. Hidden below 640px, where the page is one scroll.
 - **Skip link:** an ink pill (6px radius, canvas text) that appears top left on focus.
+- **Member tabs (signed-in area):** under a 64px header (80px from 640px) holding the wordmark, the @username in muted 14px and a small secondary Sign out. Tabs are 14px medium muted labels, 48px tall, 24px apart (32px from 640px), with 8px side padding so the focus ring sits inside the tab; the row is pulled out by that 8px so labels stay on the column edge. The current tab goes to full ink with a 2px ink underline under the label; a hairline closes the row (full-bleed on phones, column width above). On phones the row scrolls sideways inside itself and keeps the current tab in view; the page never scrolls sideways.
+- **Status ledger (member dashboard):** the spec-sheet rows reused as the member's own record. Each row is label (10rem, muted 14px), one 16px sentence, a badge, and an optional small secondary action, aligned across rows with a subgrid; rows keep one height whether or not they have an action. Dither badge for waiting or locked, solid for confirmed, outline for neutral. Below 640px each row stacks label, sentence, then badge and action on one line.
+- **Not-open sections:** a page heading, one intro line and a locked State Notice that says plainly the section opens in a later update. Never a fake preview.
 
 ### State Notice (signature)
 The empty, locked, error and success states share one shape: a 40px icon tile (6px radius, control-line border; ink border for error; dither fill behind the icon for locked), a 16px semibold title, one or two sentences in second ink capped at 52ch, and up to two actions with the way forward first. Errors announce as alerts, other results as status.

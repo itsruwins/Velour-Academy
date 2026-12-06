@@ -628,6 +628,16 @@ confirmed decision without asking.
   Disabled accounts                   Signed out and shown "This account has been disabled" on /sign-in; no member
                                       page opens (confirmed 2026-12-07)
 
+  Member area layout (Phase 5)        One centred column under a tab row (Dashboard, Brokers, Library, Premium,
+                                      Settings, plus Admin for admins). Sections not built yet open a page that
+                                      says so plainly (confirmed 2026-12-07)
+
+  Dashboard (Phase 5)                 Three live status rows read through RLS: broker account, library, premium.
+                                      The library row takes no side on free-library eligibility (confirmed 2026-12-07)
+
+  Settings (Phase 5)                  Members can change their display name (2 to 32 characters), saved through RLS;
+                                      Discord fields are read-only (confirmed 2026-12-07)
+
   Landing copy to confirm             Footer disclaimer ("educational community, not financial advice, trading
                                       carries risk"); Discord invite link, broker sign-up links and premium price
                                       still to be supplied

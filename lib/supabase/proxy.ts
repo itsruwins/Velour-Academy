@@ -4,7 +4,14 @@ import type { Database } from "./database.types";
 import { supabasePublishableKey, supabaseUrl } from "./env";
 
 /** Routes only signed-in members can open. Pages still check the session themselves. */
-const MEMBER_PATHS = ["/dashboard"];
+const MEMBER_PATHS = [
+  "/dashboard",
+  "/brokers",
+  "/library",
+  "/premium",
+  "/settings",
+  "/admin",
+];
 
 function isMemberPath(pathname: string) {
   return MEMBER_PATHS.some(

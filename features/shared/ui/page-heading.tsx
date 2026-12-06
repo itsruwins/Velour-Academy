@@ -10,7 +10,7 @@ export function PageHeading({
 }) {
   return (
     <div>
-      <h1 className="text-3xl font-semibold text-balance sm:text-4xl">
+      <h1 className="font-display text-display-sm text-balance sm:text-display-md">
         {title}
       </h1>
       {children ? (

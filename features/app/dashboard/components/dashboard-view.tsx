@@ -15,7 +15,7 @@ export function DashboardView({ user, status }: DashboardViewProps) {
       <div className="flex items-center gap-5">
         <Mascot size={64} blink className="shrink-0" />
         <div className="min-w-0">
-          <h1 className="text-3xl font-semibold break-words text-balance sm:text-4xl">
+          <h1 className="font-display text-display-sm break-words text-balance sm:text-display-md">
             Hello, {user.displayName}
           </h1>
           <p className="mt-2 text-ink-2">Where your membership stands today.</p>

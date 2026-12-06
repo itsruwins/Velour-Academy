@@ -53,3 +53,19 @@ export function PixelMinus(props: ComponentProps<"svg">) {
     </PixelIcon>
   );
 }
+
+export function PixelSun(props: ComponentProps<"svg">) {
+  return (
+    <PixelIcon {...props}>
+      <path d="M3 3h3v3H3zM4 0h1v2H4zM4 7h1v2H4zM0 4h2v1H0zM7 4h2v1H7zM1 1h1v1H1zM7 1h1v1H7zM1 7h1v1H1zM7 7h1v1H7z" />
+    </PixelIcon>
+  );
+}
+
+export function PixelMoon(props: ComponentProps<"svg">) {
+  return (
+    <PixelIcon {...props}>
+      <path d="M3 0h3v1H3zM2 1h2v1H2zM1 2h2v3H1zM1 5h3v1H1zM7 5h1v1H7zM2 6h6v1H2zM3 7h4v1H3z" />
+    </PixelIcon>
+  );
+}

@@ -4,6 +4,7 @@ import { SignOutForm } from "@/features/shared/auth/components/sign-out-form";
 import { getCurrentUser } from "@/features/shared/auth/data";
 import { Wordmark } from "@/features/shared/brand/components/wordmark";
 import { Skeleton } from "@/features/shared/ui/skeleton";
+import { ThemeToggle } from "@/features/shared/ui/theme-toggle";
 import { MemberTabs } from "./member-tabs";
 
 /**
@@ -34,6 +35,7 @@ export function MemberShell({ children }: { children: ReactNode }) {
             <Suspense fallback={null}>
               <MemberHandle />
             </Suspense>
+            <ThemeToggle className="-mr-2 sm:-mr-4" />
             <SignOutForm />
           </div>
           <Suspense fallback={<MemberTabs />}>

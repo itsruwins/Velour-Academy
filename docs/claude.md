@@ -638,6 +638,22 @@ confirmed decision without asking.
   Settings (Phase 5)                  Members can change their display name (2 to 32 characters), saved through RLS;
                                       Discord fields are read-only (confirmed 2026-12-07)
 
+  Landing redesign (pre-Phase 6)      "Lesson stack": a centred bold headline and the Discord button over a fanned
+                                      stack of drawn study sheets, the cat climbing the stack (chosen 2026-12-07).
+                                      The client's study sheet is a style reference only and is never shown
+
+  Type system                         Manrope 800 for headlines and the "Velour" wordmark (smooth and bold, picked
+                                      over Instrument Serif and Newsreader), Instrument Sans text, Caveat for
+                                      handwritten chart notes only, Geist Mono data; the pixel cat is the only
+                                      pixel element left (2026-12-07)
+
+  Theme switch                        Light/dark toggle in every header; follows the system until picked, saved
+                                      per device; switching reveals the new theme as a circle from the button,
+                                      modelled on ruwinsjumaoas.vercel.app; instant under reduced motion (2026-12-07)
+
+  Colour                              Black and white plus one red from the study sheets, for chart marks and chart
+                                      notes only (2026-12-07)
+
   Landing copy to confirm             Footer disclaimer ("educational community, not financial advice, trading
                                       carries risk"); Discord invite link, broker sign-up links and premium price
                                       still to be supplied

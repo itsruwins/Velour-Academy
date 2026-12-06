@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Wordmark } from "@/features/shared/brand/components/wordmark";
 import { buttonVariants } from "@/features/shared/ui/button";
+import { ThemeToggle } from "@/features/shared/ui/theme-toggle";
 
 export const sectionLinks = [
   { href: "#about", label: "About" },
@@ -17,12 +18,12 @@ export function SiteHeader() {
       >
         Skip to content
       </a>
-      <div className="mx-auto flex h-20 max-w-6xl items-center gap-6 border-b border-line">
-        <Link href="/" aria-label="Velour home" className="mr-auto rounded-sm">
+      <div className="mx-auto flex h-18 max-w-6xl items-center gap-8">
+        <Link href="/" aria-label="Velour home" className="rounded-sm">
           <Wordmark />
         </Link>
         <nav aria-label="Sections" className="hidden sm:block">
-          <ul className="flex items-center gap-8">
+          <ul className="flex items-center gap-7">
             {sectionLinks.map((link) => (
               <li key={link.href}>
                 <a
@@ -35,6 +36,7 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
+        <ThemeToggle className="ml-auto -mr-4" />
         <Link
           href="/sign-in"
           className={buttonVariants({ variant: "secondary", size: "sm" })}

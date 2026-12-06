@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { Badge } from "@/features/shared/ui/badge";
-import { PixelLock } from "@/features/shared/ui/pixel-icon";
 import { LedgerSection } from "./ledger-section";
 
 type Row = { name: string; description: string; access: ReactNode };
@@ -15,12 +14,7 @@ const rows: Row[] = [
   {
     name: "Premium",
     description: "More of the library, for one payment. Nothing to renew.",
-    access: (
-      <Badge tone="dither">
-        <PixelLock />
-        One-time payment
-      </Badge>
-    ),
+    access: <Badge>One-time payment</Badge>,
   },
   {
     name: "Discord",

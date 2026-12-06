@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Mascot } from "@/features/shared/brand/components/mascot";
 import { Wordmark } from "@/features/shared/brand/components/wordmark";
 import { DitherRamp } from "@/features/shared/ui/dither";
+import { ThemeToggle } from "@/features/shared/ui/theme-toggle";
 import { DetailList, DetailRow } from "@/features/shared/ui/panel";
 import { StateNotice } from "@/features/shared/ui/state-notice";
 import { parseSignInError, safeNextPath, SIGN_IN_ERRORS } from "../model";
@@ -14,38 +15,40 @@ export function SignInView({ searchParams }: { searchParams: SearchParams }) {
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="px-4 sm:px-8">
-        <div className="mx-auto flex h-20 max-w-6xl items-center border-b border-line">
+        <div className="mx-auto flex h-20 max-w-6xl items-center justify-between border-b border-line">
           <Link href="/" aria-label="Velour home" className="rounded-sm">
             <Wordmark />
           </Link>
+          <ThemeToggle className="-mr-2" />
         </div>
       </header>
 
       <main id="main" className="flex flex-1 flex-col overflow-x-clip">
-        <div className="mx-auto w-full max-w-6xl px-4 pt-12 sm:px-8 sm:pt-20">
-          <div className="max-w-[36rem]">
-            <h1 className="font-pixel text-pixel-lg sm:text-pixel-xl">
-              Sign in
-            </h1>
-            <p className="mt-6 text-lg text-ink-2">
-              Velour uses your Discord account. There&rsquo;s no password to
-              remember.
-            </p>
+        <div className="w-full px-4 sm:px-8">
+          <div className="mx-auto max-w-6xl pt-12 sm:pt-20">
+            <div className="max-w-[36rem]">
+              <h1 className="font-display text-display-lg sm:text-display-xl">
+                Sign in
+              </h1>
+              <p className="mt-6 text-lg text-ink-2">
+                Velour uses your Discord account. There&rsquo;s no password to
+                remember.
+              </p>
 
-            {/* The error and the return path come from the URL, so they render at request time. */}
-            <Suspense fallback={<SignInForm className="mt-10" />}>
-              <SignInPanel searchParams={searchParams} />
-            </Suspense>
+              {/* The error and the return path come from the URL, so they render at request time. */}
+              <Suspense fallback={<SignInForm className="mt-10" />}>
+                <SignInPanel searchParams={searchParams} />
+              </Suspense>
 
-            <DetailList className="mt-12 border-y border-line">
-              <DetailRow label="From Discord">
-                Your Discord ID, username, avatar and email address.
-              </DetailRow>
-              <DetailRow label="Next">You land on your dashboard.</DetailRow>
-            </DetailList>
+              <DetailList className="mt-12 border-y border-line">
+                <DetailRow label="From Discord">
+                  Your Discord ID, username, avatar and email address.
+                </DetailRow>
+                <DetailRow label="Next">You land on your dashboard.</DetailRow>
+              </DetailList>
+            </div>
           </div>
         </div>
-
         {/* In normal flow at the bottom, so content always pushes it down instead of sitting under it. */}
         <div
           aria-hidden="true"

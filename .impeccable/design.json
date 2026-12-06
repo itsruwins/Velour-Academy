@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T12:00:00Z",
+  "generatedAt": "2026-12-06T21:14:58+00:00",
   "title": "Design System: Velour",
   "extensions": {
     "colorMeta": {
@@ -201,7 +201,7 @@
           "#cfcfcf",
           "#f2f2f2"
         ],
-        "note": "Grayscale alias in this draft."
+        "note": "Grayscale alias in this draft. The study-sheet red is not a danger color."
       },
       "success": {
         "role": "semantic",
@@ -218,40 +218,80 @@
           "#f2f2f2"
         ],
         "note": "Grayscale alias in this draft."
+      },
+      "accent": {
+        "role": "secondary",
+        "displayName": "Study-Sheet Red",
+        "canonical": "light-dark(#d4372a, #f0604f)",
+        "tonalRamp": [
+          "#3d0f0b",
+          "#651811",
+          "#8f2218",
+          "#b92d21",
+          "#d4372a",
+          "#e8705f",
+          "#f3a89c",
+          "#fbe0db"
+        ],
+        "note": "Chart marks and handwritten chart notes inside study sheets only; never UI chrome."
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Graph Paper",
+        "canonical": "light-dark(#fbfaf7, #141414)",
+        "tonalRamp": [
+          "#141414",
+          "#2a2926",
+          "#46443f",
+          "#6b6860",
+          "#9a968c",
+          "#c9c4b8",
+          "#ebe7df",
+          "#fbfaf7"
+        ],
+        "note": "Study-sheet ground only."
+      },
+      "paper-line": {
+        "role": "neutral",
+        "displayName": "Graph Rule",
+        "canonical": "light-dark(#ebe7df, #242424)",
+        "tonalRamp": [
+          "#242424",
+          "#3a3936",
+          "#57554f",
+          "#7a776f",
+          "#a29e94",
+          "#c8c3b8",
+          "#ebe7df",
+          "#f6f4ef"
+        ],
+        "note": "24px grid lines and edge of a study sheet."
       }
     },
     "typographyMeta": {
-      "display-pixel": {
-        "displayName": "Display Pixel",
-        "purpose": "Hero wordmark VELOUR as the h1's first line: 64px (pixel-xl), uppercase, smoothing off."
+      "display-xl": {
+        "displayName": "Display XL",
+        "purpose": "Landing hero h1 and /sign-in h1 from 640px: Manrope 800, 72px, line-height 1.04, -0.035em."
       },
-      "display-pixel-sm": {
-        "displayName": "Display Pixel Small",
-        "purpose": "Hero wordmark below 640px: 48px (pixel-lg)."
+      "display-lg": {
+        "displayName": "Display LG",
+        "purpose": "The same h1s on phones: 52px, line-height 1.06, -0.03em."
       },
-      "pixel-close": {
-        "displayName": "Pixel Close",
-        "purpose": "A page's closing line: 40px (pixel-md), mixed case, 32px below 640px."
+      "display-md": {
+        "displayName": "Display MD",
+        "purpose": "Landing section heads, member page titles, dashboard greeting, closing line from 640px: 48px, -0.025em."
       },
-      "pixel-head": {
-        "displayName": "Pixel Head",
-        "purpose": "Section heads and step numerals: 32px (pixel-sm), mixed case; also the large wordmark."
+      "display-sm": {
+        "displayName": "Display SM",
+        "purpose": "The same heads on phones, step numerals, and the large wordmark: 36px, -0.02em."
       },
       "wordmark": {
         "displayName": "Wordmark",
-        "purpose": "VELOUR in Geist Pixel at 16/20/32px, uppercase, beside the mascot."
+        "purpose": "Velour in mixed case, Manrope 800, -0.03em, at 16/20/36px beside the pixel cat at 16/20/32px. No pixel type."
       },
-      "headline": {
-        "displayName": "Headline",
-        "purpose": "Page headlines, 48px (40px small screens)."
-      },
-      "headline-sm": {
-        "displayName": "Headline Small",
-        "purpose": "Headline step for small screens."
-      },
-      "title": {
-        "displayName": "Title",
-        "purpose": "Section headings, 24-32px."
+      "row-title": {
+        "displayName": "Row Title",
+        "purpose": "Row names in label-and-rows sections and settings section titles: Instrument Sans 600, 20px."
       },
       "panel-title": {
         "displayName": "Panel Title",
@@ -259,23 +299,39 @@
       },
       "lead": {
         "displayName": "Lead",
-        "purpose": "The sentence under a headline."
+        "purpose": "The sentence under a headline (20px on the landing hero from 640px)."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "All reading text; 16px floor; 52-62ch."
+        "purpose": "All reading text; 16px floor; 36rem to 62ch."
       },
       "secondary": {
         "displayName": "Secondary",
-        "purpose": "Labels, hints, errors, panel descriptions."
+        "purpose": "Labels, hints, errors, panel descriptions, header links."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Badges and meta; sentence case."
+        "purpose": "Badges and meta, 13px; sentence case."
       },
       "data": {
         "displayName": "Data",
         "purpose": "UIDs, dates, numbers in Geist Mono with tabular figures."
+      },
+      "hand-lg": {
+        "displayName": "Hand Title",
+        "purpose": "Study-sheet title, Caveat 36px. Sheets only."
+      },
+      "hand-md": {
+        "displayName": "Hand Title Small",
+        "purpose": "Sheet title on phones and side-sheet titles, 32px."
+      },
+      "note-lg": {
+        "displayName": "Chart Note (phones)",
+        "purpose": "Handwritten chart note in SVG chart units, 26px, where the sheet is drawn small."
+      },
+      "note": {
+        "displayName": "Chart Note",
+        "purpose": "Handwritten chart note in SVG chart units, 21px."
       }
     },
     "shadows": [
@@ -283,6 +339,11 @@
         "name": "float",
         "value": "0 1px 2px rgb(0 0 0 / 0.06), 0 12px 32px -12px rgb(0 0 0 / 0.22)",
         "purpose": "Menus, popovers, dialogs only. Panels use hairlines."
+      },
+      {
+        "name": "sheet",
+        "value": "0 1px 2px rgb(0 0 0 / 0.05), 0 24px 48px -24px rgb(0 0 0 / 0.28)",
+        "purpose": "Study sheets stacked over one another in the hero only. Never on UI surfaces; the single closing sheet has none."
       },
       {
         "name": "focus-ring-field",
@@ -317,14 +378,29 @@
         "purpose": "A dither ground rising into place on load in four hard bands, half drawn on the first frame. Off under reduced motion."
       },
       {
+        "name": "sheet-fan",
+        "value": "from { translate: -50% 1.5rem; rotate: 0deg; scale: 0.96 } (no end frame), 700ms ease-out-expo, 120ms delay, backwards, once",
+        "purpose": "Hero study sheets open from a centred stack to each sheet's own Tailwind translate/rotate/scale. motion-safe only."
+      },
+      {
+        "name": "sheet-spread",
+        "value": "transform transition 500ms ease-out-expo on stage hover, from 640px",
+        "purpose": "Side sheets spread about 2 more degrees and a few percent outward on hover."
+      },
+      {
         "name": "px-blink",
         "value": "7s linear infinite; eyelids opaque from 94% to 97% (about 0.2s)",
         "purpose": "The mascot's eyes close briefly (blink prop). Off under reduced motion."
       },
       {
         "name": "reduced-motion",
-        "value": "animations and transitions collapse to 0.01ms; px-rise, px-blink and px-chase are motion-safe only",
+        "value": "animations and transitions collapse to 0.01ms; px-rise, px-blink, px-chase and sheet-fan are motion-safe only",
         "purpose": "Global honor of prefers-reduced-motion."
+      },
+      {
+        "name": "theme-reveal",
+        "value": "View Transition; new theme revealed by a soft-edged circle mask growing from the click point (button centre on keyboard), blur clearing from 8px, 2s on --ease-out-expo; toggle icon turns in from -40deg over 400ms; clicks pass through while it runs",
+        "purpose": "Theme toggle switch. None of it under reduced motion: the theme swaps instantly."
       }
     ],
     "breakpoints": [
@@ -349,10 +425,11 @@
         14
       ],
       "ditherMatrix": "4x4 Bayer, n/16 cells on, CSS masks --dither-N",
-      "mascotGrid": "29x32, heights in multiples of 32: 16/20/32 with the wordmark; 128 (phones, closing bands), 192 (1024px+), 256 (1280px+) on dither grounds",
-      "pixelTypeSteps": "wordmark 16/20/32px; display 32/40/48/64px (text-pixel-sm/md/lg/xl, line-heights 1/1.1/1/1); 20px minimum except the 16px wordmark",
-      "pixelTypeCase": "uppercase for the wordmark; mixed case for heads, numerals and closing lines",
-      "pixelIcons": "authored crispEdges SVG in currentColor: arrow-right, plus, minus on 9x9 (18px = 2px cells); lock on 7x7 (14px = 2px cells). Only on calls to action, disclosure rows and the locked badge; Lucide elsewhere"
+      "mascotGrid": "29x32, heights in multiples of 32: 16/20/32 with the wordmark; 64 climbing a study sheet (no dither ground); 128 (phones, utility pages), 192 (1024px+), 256 (1280px+) on dither grounds",
+      "pixelTypeSteps": "none in product UI: the cat is the only pixel brand element. Geist Pixel appears only as a styleguide specimen and is not preloaded.",
+      "pixelTypeCase": "n/a",
+      "pixelIcons": "authored crispEdges SVG in currentColor: arrow-right, plus, minus on 9x9 (18px = 2px cells); lock on 7x7 (14px = 2px cells). Only on calls to action, disclosure rows and the locked badge; Lucide elsewhere",
+      "ditherUse": "pending button, dither badges, locked state tiles, stepped fades, and the ground under the large mascot (e.g. /sign-in). Not on the landing."
     },
     "theming": {
       "mode": "system via color-scheme: light dark",
@@ -362,6 +439,14 @@
         "light": "#fafafa",
         "dark": "#0a0a0a"
       }
+    },
+    "studySheet": {
+      "material": "bg-graph: paper ground, 1px paper-line grid lines every 24px (hard-stop linear-gradients: ruling, not a fade)",
+      "use": "Drawn study sheets only (hero stack, closing band); never a page, section or panel background",
+      "detectorNote": "Static detectors flag .bg-graph as codex-grid-background. It is deliberate: the client's own study-sheet material, confined to the sheets.",
+      "radius": "12px hero sheets, 16px closing sheet; 1px paper-line edge",
+      "chart": "ink price line 2.5px round caps; bars in ink at 15%; dashed level 1.5px 7/6; exactly one accent key level plus its Caveat note",
+      "fan": "-6 / 0 / 6deg on desktop, side sheets at 92% scale; narrower spread on phones; cat at 64px over the front sheet"
     }
   },
   "components": [
@@ -371,7 +456,7 @@
       "refersTo": "button-primary",
       "description": "The single filled action in a view.",
       "html": "<button class=\"ds-btn ds-btn-primary\">Link broker</button>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 24px;border-radius:6px;font:500 16px/1 var(--font-geist-sans),system-ui,sans-serif;border:1px solid transparent;cursor:pointer;transition:background-color 150ms cubic-bezier(0.16,1,0.3,1),border-color 150ms cubic-bezier(0.16,1,0.3,1),color 150ms cubic-bezier(0.16,1,0.3,1),transform 150ms cubic-bezier(0.16,1,0.3,1);} .ds-btn:active{transform:scale(0.97);transition-duration:75ms;} .ds-btn:focus-visible{outline:2px solid var(--action);outline-offset:2px;} .ds-btn-primary{background:var(--action);color:var(--action-ink);} .ds-btn-primary:hover{background:color-mix(in srgb,var(--action) 85%,transparent);}"
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 24px;border-radius:6px;font:500 16px/1 var(--font-instrument-sans),system-ui,sans-serif;border:1px solid transparent;cursor:pointer;transition:background-color 150ms cubic-bezier(0.16,1,0.3,1),border-color 150ms cubic-bezier(0.16,1,0.3,1),color 150ms cubic-bezier(0.16,1,0.3,1),transform 150ms cubic-bezier(0.16,1,0.3,1);} .ds-btn:active{transform:scale(0.97);transition-duration:75ms;} .ds-btn:focus-visible{outline:2px solid var(--action);outline-offset:2px;} .ds-btn-primary{background:var(--action);color:var(--action-ink);} .ds-btn-primary:hover{background:color-mix(in srgb,var(--action) 85%,transparent);}"
     },
     {
       "name": "Secondary Button",
@@ -379,7 +464,7 @@
       "refersTo": "button-secondary",
       "description": "Every other action; outlined on surface.",
       "html": "<button class=\"ds-btn ds-btn-secondary\">Cancel</button>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 24px;border-radius:6px;font:500 16px/1 var(--font-geist-sans),system-ui,sans-serif;border:1px solid transparent;cursor:pointer;transition:background-color 150ms cubic-bezier(0.16,1,0.3,1),border-color 150ms cubic-bezier(0.16,1,0.3,1),color 150ms cubic-bezier(0.16,1,0.3,1),transform 150ms cubic-bezier(0.16,1,0.3,1);} .ds-btn:active{transform:scale(0.97);transition-duration:75ms;} .ds-btn:focus-visible{outline:2px solid var(--action);outline-offset:2px;} .ds-btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--line-strong);} .ds-btn-secondary:hover{background:var(--raised);border-color:color-mix(in srgb,var(--ink) 40%,transparent);}"
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 24px;border-radius:6px;font:500 16px/1 var(--font-instrument-sans),system-ui,sans-serif;border:1px solid transparent;cursor:pointer;transition:background-color 150ms cubic-bezier(0.16,1,0.3,1),border-color 150ms cubic-bezier(0.16,1,0.3,1),color 150ms cubic-bezier(0.16,1,0.3,1),transform 150ms cubic-bezier(0.16,1,0.3,1);} .ds-btn:active{transform:scale(0.97);transition-duration:75ms;} .ds-btn:focus-visible{outline:2px solid var(--action);outline-offset:2px;} .ds-btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--line-strong);} .ds-btn-secondary:hover{background:var(--raised);border-color:color-mix(in srgb,var(--ink) 40%,transparent);}"
     },
     {
       "name": "Quiet Button",
@@ -387,7 +472,7 @@
       "refersTo": "button-quiet",
       "description": "Toolbar and icon buttons only.",
       "html": "<button class=\"ds-btn ds-btn-quiet\" aria-label=\"Next\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 24px;border-radius:6px;font:500 16px/1 var(--font-geist-sans),system-ui,sans-serif;border:1px solid transparent;cursor:pointer;transition:background-color 150ms cubic-bezier(0.16,1,0.3,1),border-color 150ms cubic-bezier(0.16,1,0.3,1),color 150ms cubic-bezier(0.16,1,0.3,1),transform 150ms cubic-bezier(0.16,1,0.3,1);} .ds-btn:active{transform:scale(0.97);transition-duration:75ms;} .ds-btn:focus-visible{outline:2px solid var(--action);outline-offset:2px;} .ds-btn-quiet{background:transparent;color:var(--ink-2);width:44px;padding:0;} .ds-btn-quiet:hover{background:var(--raised);color:var(--ink);}"
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 24px;border-radius:6px;font:500 16px/1 var(--font-instrument-sans),system-ui,sans-serif;border:1px solid transparent;cursor:pointer;transition:background-color 150ms cubic-bezier(0.16,1,0.3,1),border-color 150ms cubic-bezier(0.16,1,0.3,1),color 150ms cubic-bezier(0.16,1,0.3,1),transform 150ms cubic-bezier(0.16,1,0.3,1);} .ds-btn:active{transform:scale(0.97);transition-duration:75ms;} .ds-btn:focus-visible{outline:2px solid var(--action);outline-offset:2px;} .ds-btn-quiet{background:transparent;color:var(--ink-2);width:44px;padding:0;} .ds-btn-quiet:hover{background:var(--raised);color:var(--ink);}"
     },
     {
       "name": "Pending Button",
@@ -395,7 +480,7 @@
       "refersTo": "button-pending",
       "description": "An action that exists but is not open yet: dither fill, full-contrast label, disabled, with a note that says when it opens. Never faded.",
       "html": "<div class=\"ds-pending-row\"><button class=\"ds-btn ds-btn-pending\" disabled aria-describedby=\"ds-pending-note\"><span class=\"ds-btn-dither\" aria-hidden=\"true\"></span>Sign in with Discord<svg class=\"ds-px\" viewBox=\"0 0 9 9\" fill=\"currentColor\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 4h6v1H1zM5 2h1v1H5zM6 3h1v1H6zM7 4h1v1H7zM6 5h1v1H6zM5 6h1v1H5z\"/></svg></button><p id=\"ds-pending-note\" class=\"ds-pending-note\">Sign-in opens soon.</p></div>",
-      "css": ".ds-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 24px;border-radius:6px;font:500 16px/1 var(--font-geist-sans),system-ui,sans-serif;border:1px solid transparent;cursor:pointer;transition:background-color 150ms cubic-bezier(0.16,1,0.3,1),border-color 150ms cubic-bezier(0.16,1,0.3,1),color 150ms cubic-bezier(0.16,1,0.3,1),transform 150ms cubic-bezier(0.16,1,0.3,1);} .ds-btn:focus-visible{outline:2px solid var(--action);outline-offset:2px;} .ds-btn-pending{isolation:isolate;border-color:var(--line-strong);background:transparent;color:var(--ink);cursor:not-allowed;opacity:1;} .ds-btn-dither{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:color-mix(in srgb,var(--ink) 20%,transparent);mask-image:var(--dither-4);-webkit-mask-image:var(--dither-4);mask-size:8px 8px;-webkit-mask-size:8px 8px;} .ds-px{width:18px;height:18px;flex-shrink:0;} .ds-pending-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-family:var(--font-geist-sans),system-ui,sans-serif;} .ds-pending-note{margin:0;font-size:14px;color:var(--muted);}"
+      "css": ".ds-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 24px;border-radius:6px;font:500 16px/1 var(--font-instrument-sans),system-ui,sans-serif;border:1px solid transparent;cursor:pointer;transition:background-color 150ms cubic-bezier(0.16,1,0.3,1),border-color 150ms cubic-bezier(0.16,1,0.3,1),color 150ms cubic-bezier(0.16,1,0.3,1),transform 150ms cubic-bezier(0.16,1,0.3,1);} .ds-btn:focus-visible{outline:2px solid var(--action);outline-offset:2px;} .ds-btn-pending{isolation:isolate;border-color:var(--line-strong);background:transparent;color:var(--ink);cursor:not-allowed;opacity:1;} .ds-btn-dither{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:color-mix(in srgb,var(--ink) 20%,transparent);mask-image:var(--dither-4);-webkit-mask-image:var(--dither-4);mask-size:8px 8px;-webkit-mask-size:8px 8px;} .ds-px{width:18px;height:18px;flex-shrink:0;} .ds-pending-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-family:var(--font-instrument-sans),system-ui,sans-serif;} .ds-pending-note{margin:0;font-size:14px;color:var(--muted);}"
     },
     {
       "name": "Text Field",
@@ -403,7 +488,7 @@
       "refersTo": "input",
       "description": "48px field with a visible label above and hint or error below.",
       "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-uid\">Bitunix UID</label><input id=\"ds-uid\" class=\"ds-input\" placeholder=\"40281977\"><p class=\"ds-hint\">A number, usually 8 to 10 digits.</p></div>",
-      "css": ".ds-field{display:grid;gap:8px;max-width:360px;font-family:var(--font-geist-sans),system-ui,sans-serif;} .ds-label{font-size:14px;font-weight:500;color:var(--ink);} .ds-input{height:48px;padding:0 14px;border-radius:6px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:16px;transition:border-color 150ms cubic-bezier(0.16,1,0.3,1),box-shadow 150ms cubic-bezier(0.16,1,0.3,1);} .ds-input::placeholder{color:var(--muted);} .ds-input:hover{border-color:color-mix(in srgb,var(--ink) 40%,transparent);} .ds-input:focus-visible{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);} .ds-hint{margin:0;font-size:14px;color:var(--muted);}"
+      "css": ".ds-field{display:grid;gap:8px;max-width:360px;font-family:var(--font-instrument-sans),system-ui,sans-serif;} .ds-label{font-size:14px;font-weight:500;color:var(--ink);} .ds-input{height:48px;padding:0 14px;border-radius:6px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:16px;transition:border-color 150ms cubic-bezier(0.16,1,0.3,1),box-shadow 150ms cubic-bezier(0.16,1,0.3,1);} .ds-input::placeholder{color:var(--muted);} .ds-input:hover{border-color:color-mix(in srgb,var(--ink) 40%,transparent);} .ds-input:focus-visible{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);} .ds-hint{margin:0;font-size:14px;color:var(--muted);}"
     },
     {
       "name": "Badges",
@@ -411,7 +496,7 @@
       "refersTo": "badge-solid",
       "description": "Solid = confirmed, dither = waiting or locked, outline = neutral; always with an icon or word.",
       "html": "<div class=\"ds-badges\"><span class=\"ds-badge ds-badge-solid\">Verified</span><span class=\"ds-badge ds-badge-dither\"><span class=\"ds-dither\"></span>Pending</span><span class=\"ds-badge ds-badge-outline\">Free</span></div>",
-      "css": ".ds-badges{display:flex;gap:8px;font-family:var(--font-geist-sans),system-ui,sans-serif;} .ds-badge{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:4px;font-size:13px;font-weight:500;white-space:nowrap;} .ds-badge-solid{background:var(--ink);color:var(--canvas);} .ds-badge-outline{border:1px solid var(--line-strong);color:var(--ink-2);} .ds-badge-dither{border:1px solid var(--line-strong);color:var(--ink);} .ds-dither{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:color-mix(in srgb,var(--ink) 25%,transparent);mask-image:var(--dither-4);-webkit-mask-image:var(--dither-4);mask-size:8px 8px;-webkit-mask-size:8px 8px;}"
+      "css": ".ds-badges{display:flex;gap:8px;font-family:var(--font-instrument-sans),system-ui,sans-serif;} .ds-badge{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:4px;font-size:13px;font-weight:500;white-space:nowrap;} .ds-badge-solid{background:var(--ink);color:var(--canvas);} .ds-badge-outline{border:1px solid var(--line-strong);color:var(--ink-2);} .ds-badge-dither{border:1px solid var(--line-strong);color:var(--ink);} .ds-dither{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:color-mix(in srgb,var(--ink) 25%,transparent);mask-image:var(--dither-4);-webkit-mask-image:var(--dither-4);mask-size:8px 8px;-webkit-mask-size:8px 8px;}"
     },
     {
       "name": "Panel",
@@ -419,7 +504,7 @@
       "refersTo": "panel",
       "description": "The one container: surface, hairline, 8px radius, header with at most one control. Never nested.",
       "html": "<section class=\"ds-panel\"><header class=\"ds-panel-head\"><h2>Account details</h2><p>Linked through Velour's referral.</p></header><dl class=\"ds-rows\"><div><dt>Broker</dt><dd>Bitunix</dd></div><div><dt>UID</dt><dd class=\"ds-mono\">40281977</dd></div></dl></section>",
-      "css": ".ds-panel{border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-family:var(--font-geist-sans),system-ui,sans-serif;max-width:520px;} .ds-panel-head{padding:20px 24px;border-bottom:1px solid var(--line);} .ds-panel-head h2{margin:0;font-size:18px;font-weight:600;letter-spacing:-0.01em;} .ds-panel-head p{margin:4px 0 0;font-size:14px;color:var(--muted);} .ds-rows{margin:0;padding:0 24px;} .ds-rows div{display:grid;grid-template-columns:10rem 1fr;gap:24px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line);} .ds-rows div:first-child{border-top:0;} .ds-rows dt{font-size:14px;color:var(--muted);} .ds-rows dd{margin:0;font-size:16px;} .ds-mono{font-family:var(--font-geist-mono),ui-monospace,monospace;font-variant-numeric:tabular-nums;}"
+      "css": ".ds-panel{border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-family:var(--font-instrument-sans),system-ui,sans-serif;max-width:520px;} .ds-panel-head{padding:20px 24px;border-bottom:1px solid var(--line);} .ds-panel-head h2{margin:0;font-size:18px;font-weight:600;letter-spacing:-0.01em;} .ds-panel-head p{margin:4px 0 0;font-size:14px;color:var(--muted);} .ds-rows{margin:0;padding:0 24px;} .ds-rows div{display:grid;grid-template-columns:10rem 1fr;gap:24px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line);} .ds-rows div:first-child{border-top:0;} .ds-rows dt{font-size:14px;color:var(--muted);} .ds-rows dd{margin:0;font-size:16px;} .ds-mono{font-family:var(--font-geist-mono),ui-monospace,monospace;font-variant-numeric:tabular-nums;}"
     },
     {
       "name": "Locked State Notice",
@@ -427,7 +512,7 @@
       "refersTo": null,
       "description": "Empty/locked/error/success share one shape; locked puts dither behind the icon tile.",
       "html": "<div class=\"ds-notice\"><span class=\"ds-tile\"><span class=\"ds-tile-dither\"></span><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"16\" r=\"1\"/><rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M7 10V7a5 5 0 0 1 10 0v3\"/></svg></span><p class=\"ds-notice-title\">Premium material</p><p class=\"ds-notice-body\">Unlock it with a one-time payment. Access opens once the payment is confirmed.</p></div>",
-      "css": ".ds-notice{display:flex;flex-direction:column;align-items:flex-start;gap:16px;font-family:var(--font-geist-sans),system-ui,sans-serif;color:var(--ink);max-width:52ch;} .ds-tile{position:relative;isolation:isolate;display:grid;place-items:center;width:40px;height:40px;overflow:hidden;border-radius:6px;border:1px solid var(--line-strong);background:var(--surface);} .ds-tile-dither{position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--ink) 30%,transparent);mask-image:var(--dither-4);-webkit-mask-image:var(--dither-4);mask-size:8px 8px;-webkit-mask-size:8px 8px;} .ds-notice-title{margin:0;font-size:16px;font-weight:600;} .ds-notice-body{margin:-10px 0 0;font-size:16px;line-height:1.6;color:var(--ink-2);}"
+      "css": ".ds-notice{display:flex;flex-direction:column;align-items:flex-start;gap:16px;font-family:var(--font-instrument-sans),system-ui,sans-serif;color:var(--ink);max-width:52ch;} .ds-tile{position:relative;isolation:isolate;display:grid;place-items:center;width:40px;height:40px;overflow:hidden;border-radius:6px;border:1px solid var(--line-strong);background:var(--surface);} .ds-tile-dither{position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--ink) 30%,transparent);mask-image:var(--dither-4);-webkit-mask-image:var(--dither-4);mask-size:8px 8px;-webkit-mask-size:8px 8px;} .ds-notice-title{margin:0;font-size:16px;font-weight:600;} .ds-notice-body{margin:-10px 0 0;font-size:16px;line-height:1.6;color:var(--ink-2);}"
     },
     {
       "name": "Dither Ramp",
@@ -443,24 +528,45 @@
       "refersTo": null,
       "description": "Authored crisp-edged icons on 9x9 and 7x7 grids for calls to action, disclosure rows and the locked badge; Lucide covers the rest.",
       "html": "<div class=\"ds-icons\"><svg class=\"ds-px\" viewBox=\"0 0 9 9\" fill=\"currentColor\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 4h6v1H1zM5 2h1v1H5zM6 3h1v1H6zM7 4h1v1H7zM6 5h1v1H6zM5 6h1v1H5z\"/></svg><svg class=\"ds-px\" viewBox=\"0 0 9 9\" fill=\"currentColor\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M4 1h1v7H4zM1 4h7v1H1z\"/></svg><svg class=\"ds-px\" viewBox=\"0 0 9 9\" fill=\"currentColor\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 4h7v1H1z\"/></svg><span class=\"ds-badge-dither\"><span class=\"ds-dither\"></span><svg class=\"ds-px-sm\" viewBox=\"0 0 7 7\" fill=\"currentColor\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M2 0h3v1H2zM1 1h1v2H1zM5 1h1v2H5zM0 3h7v1H0zM0 4h3v2H0zM4 4h3v2H4zM0 6h7v1H0z\"/></svg>One-time payment</span></div>",
-      "css": ".ds-icons{display:flex;align-items:center;gap:20px;color:var(--ink);font-family:var(--font-geist-sans),system-ui,sans-serif;} .ds-px{width:18px;height:18px;} .ds-px-sm{width:14px;height:14px;} .ds-badge-dither{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:4px;border:1px solid var(--line-strong);font-size:13px;font-weight:500;} .ds-dither{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:color-mix(in srgb,var(--ink) 25%,transparent);mask-image:var(--dither-4);-webkit-mask-image:var(--dither-4);mask-size:8px 8px;-webkit-mask-size:8px 8px;}"
+      "css": ".ds-icons{display:flex;align-items:center;gap:20px;color:var(--ink);font-family:var(--font-instrument-sans),system-ui,sans-serif;} .ds-px{width:18px;height:18px;} .ds-px-sm{width:14px;height:14px;} .ds-badge-dither{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:4px;border:1px solid var(--line-strong);font-size:13px;font-weight:500;} .ds-dither{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:color-mix(in srgb,var(--ink) 25%,transparent);mask-image:var(--dither-4);-webkit-mask-image:var(--dither-4);mask-size:8px 8px;-webkit-mask-size:8px 8px;}"
+    },
+    {
+      "name": "Study Sheet",
+      "kind": "custom",
+      "refersTo": "study-sheet",
+      "description": "Drawn chart on graph paper with one red key level and handwritten notes; illustration only, aria-hidden.",
+      "html": "<div class=\"ds-sheet\" aria-hidden=\"true\"><p class=\"ds-sheet-title\">Value area &amp; point of control</p><p class=\"ds-sheet-sub\">where most volume traded</p><svg viewBox=\"0 0 560 200\" class=\"ds-sheet-chart\"><rect x=\"8\" y=\"40\" width=\"60\" height=\"12\" class=\"ds-bar\"/><rect x=\"8\" y=\"56\" width=\"90\" height=\"12\" class=\"ds-bar\"/><rect x=\"8\" y=\"120\" width=\"94\" height=\"12\" class=\"ds-red-fill\"/><rect x=\"8\" y=\"136\" width=\"50\" height=\"12\" class=\"ds-bar\"/><line x1=\"8\" x2=\"552\" y1=\"92\" y2=\"92\" class=\"ds-dash\"/><line x1=\"8\" x2=\"552\" y1=\"126\" y2=\"126\" class=\"ds-red-line\"/><path d=\"M120 60 C160 20 190 110 230 70 S300 170 340 150 S430 92 486 92 S520 70 548 62\" class=\"ds-price\"/><circle cx=\"486\" cy=\"92\" r=\"6\" class=\"ds-red-fill\"/><text x=\"110\" y=\"160\" class=\"ds-note ds-red-text\">point of control</text></svg></div>",
+      "css": ".ds-sheet{max-width:600px;background-color:var(--paper);background-image:linear-gradient(var(--paper-line) 1px,transparent 1px),linear-gradient(90deg,var(--paper-line) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--paper-line);border-radius:12px;padding:20px 24px 24px;color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/0.05),0 24px 48px -24px rgb(0 0 0/0.28)}.ds-sheet-title{margin:0;font-family:var(--font-caveat),'Bradley Hand',cursive;font-weight:600;font-size:36px;line-height:1}.ds-sheet-sub{margin:4px 0 16px;font-family:var(--font-caveat),'Bradley Hand',cursive;font-weight:600;font-size:24px;color:var(--accent)}.ds-sheet-chart{display:block;width:100%;height:auto}.ds-bar{fill:currentColor;opacity:.15}.ds-red-fill{fill:var(--accent)}.ds-dash{stroke:currentColor;stroke-width:1.5;stroke-dasharray:7 6}.ds-red-line{stroke:var(--accent);stroke-width:2}.ds-price{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}.ds-note{font-family:var(--font-caveat),'Bradley Hand',cursive;font-weight:600;font-size:21px}.ds-red-text{fill:var(--accent)}"
+    },
+    {
+      "name": "Display Heading",
+      "kind": "custom",
+      "refersTo": "display-md",
+      "description": "Manrope 800 page title with one intro line, as on member pages and landing section heads.",
+      "html": "<div><h1 class=\"ds-display\">Settings</h1><p class=\"ds-display-lead\">Your account and linked broker.</p></div>",
+      "css": ".ds-display{margin:0;font-family:var(--font-manrope),ui-sans-serif,system-ui,sans-serif;font-weight:800;font-size:48px;line-height:1.05;letter-spacing:-0.025em;color:var(--ink);text-wrap:balance}.ds-display-lead{margin:12px 0 0;max-width:40rem;font-family:var(--font-instrument-sans),system-ui,sans-serif;font-size:18px;line-height:1.55;color:var(--ink-2)}"
     }
   ],
   "narrative": {
     "northStar": "The 1-Bit Membership Card",
-    "overview": "Velour is a key, not a storefront: a member arrives from Discord, proves who they are, and goes back. The visual world is built to match that errand. It is grayscale, flat and quiet, set in Geist on a near-white or near-black ground that follows the visitor's system theme. Hairlines do the structural work; there is one container, one button pair and one floating shadow. Density is calm but not sparse, closer to a spec sheet than to a marketing page.\n\nThe personality lives in two bitmap devices, plus a handful of pixel icons, and nowhere else. The white pixel cat, traced to its own 29 by 32 grid, is the brand's face. The 1-bit Bayer dither, the way monochrome pixel art made its grays, stands in for every gradient and marks anything that is waiting or locked. Geist Pixel speaks for the brand at display size, with smoothing turned off so its square edges stay square. Everything else is plain, legible UI.\n\nThis is a black-and-white first draft by the user's instruction. Semantic color roles already exist so a later color pass changes values, not components. Rejected outright in this world: eyebrow or kicker labels above headings, gradient text, hard offset shadows, and glass.",
+    "overview": "**Creative North Star: \"The 1-Bit Membership Card\"**\n\nVelour is a key, not a storefront: a member arrives from Discord, proves who they are, and goes back. The visual world is built to match that errand. The interface is grayscale, flat and quiet, on a near-white or near-black ground that follows the visitor's system theme. Headlines and the wordmark are set in Manrope at 800, tight and confident, and everything people read or press is set in Instrument Sans. Hairlines do the structural work: there is one UI container, one button pair and one floating shadow. Density is calm but not sparse, closer to a spec sheet than to a marketing page.\n\nThe personality comes from two materials, and each has its own job. The **pixel world** is the brand's face and its sense of waiting: the white pixel cat, traced to its own 29 by 32 grid, is the brand's face and its only pixel brand element; the name beside it is plain Manrope. The 1-bit Bayer dither marks anything that is pending or locked and builds stepped fades. A few pixel icons sit where that world speaks. The **study sheet** is the material members actually study: a drawn chart on graph paper, inked in black, with one red for the key level and handwritten notes in Caveat. It is the client's own study-sheet style, used as illustration and never as page chrome. Everything else is plain, legible UI.\n\nThe interface is still black and white by the user's instruction. Semantic color roles already exist, so a later color pass changes values, not components. The one red is not UI color: it belongs to the drawings. Rejected outright in this world: eyebrow or kicker labels above headings, gradient text, hard offset shadows, and glass.",
     "keyCharacteristics": [
-      "Grayscale only; meaning is carried by fill, icon and wording, never by color.",
+      "Grayscale interface; meaning is carried by fill, icon and wording, never by color. The one red lives only inside drawn charts.",
       "Theme follows the system; `data-theme=\"light|dark\"` forces it on the page or any subtree.",
-      "Hairline structure, one container style, one float shadow for overlays only.",
-      "Sharp radius family (4/6/8px).",
-      "Pixel accents only: the mascot, the dither, Geist Pixel at 32px and up, and a small set of pixel icons where the pixel world speaks.",
-      "Geist Mono for data only (UIDs, dates, numbers, tabular figures)."
+      "Manrope 800 for headlines (36px and up) and the wordmark, Instrument Sans for all text and UI, Geist Mono for data, Caveat only inside study sheets. No pixel type in product UI.",
+      "Hairline structure, one UI container style, one float shadow for overlays only.",
+      "Sharp radius family for UI (4/6/8px); study sheets are softer paper (12/16px).",
+      "Two ornament materials with separate jobs: pixel (the mascot, dither for pending or locked, pixel icons) and graph paper (study sheets only)."
     ],
     "rules": [
       {
         "name": "The Monochrome Meaning Rule",
-        "body": "No state is told by color alone. Confirmed is a solid fill with an icon, waiting or locked is dither with an icon, error is a stronger border plus an alert icon and a sentence. This holds after color arrives.",
+        "body": "No UI state is told by color alone. Confirmed is a solid fill with an icon, waiting or locked is dither with an icon, error is a stronger border plus an alert icon and a sentence. This holds after color arrives.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Pen Rule",
+        "body": "`accent` is ink on a drawing, not paint on the interface. If the element is not a mark or a handwritten note inside a study sheet, it is not red. Use one red mark (plus its note) per chart: the level the lesson is about.",
         "section": "colors"
       },
       {
@@ -479,8 +585,18 @@
         "section": "typography"
       },
       {
-        "name": "The Pixel Restraint Rule",
-        "body": "Geist Pixel appears at 20px or more, on whole-pixel 4px steps, always through the pixel utility (smoothing off), with zero tracking. The one exception is the small 16px wordmark. The ladder is closed: 16 / 20 / 32px for the wordmark, 32 / 40 / 48 / 64px for display (pixel sm / md / lg / xl). The wordmark is uppercase; heads, numerals and closing lines at 32px or more are mixed case. Never set body, labels or controls in it.",
+        "name": "The Heavy Display Rule",
+        "body": "Manrope 800 appears at 36px or more, only on the four display steps (36 / 48 / 52 / 72px), with tracking that tightens as size grows (-0.02em to -0.035em). The one exception is the wordmark at 16 and 20px. Below 36px a heading is Instrument Sans semibold, and body and UI always stay Instrument Sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Pixel Cat Rule",
+        "body": "The cat is the only pixel element of the brand. No pixel type in product UI: no pixel wordmark, heads, numerals or labels. Pixel icons, dither and the spinner stay as functional devices for calls to action, disclosure, pending and locked states. Geist Pixel survives only as a specimen on the styleguide page and is not preloaded.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hand-on-Paper Rule",
+        "body": "Caveat appears only inside a study sheet, as a title or a note on the drawing. It never sets UI text, headings outside a sheet, or anything people need to read to act.",
         "section": "typography"
       },
       {
@@ -490,20 +606,28 @@
       },
       {
         "name": "The Hairline-First Rule",
-        "body": "If a surface sits in the page flow, it gets a 1px line, not a shadow. A shadow means \"this is floating over something\".",
+        "body": "If a UI surface sits in the page flow, it gets a 1px line, not a shadow. A shadow means \"this is floating over something\": a menu over the page, or one sheet of paper over another.",
         "section": "elevation"
       },
       {
         "name": "The Stepped Fade Rule",
-        "body": "Fades are built from whole dither bands (sparse to dense, levels 2 to 14 of 16), never from CSS gradients.",
+        "body": "Fades are built from whole dither bands (sparse to dense, levels 2 to 14 of 16), never from CSS gradients. The graph-paper grid is drawn with hard-stop gradient lines; that is ruling, not a fade, and is the only gradient in the system.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Two Materials Rule",
+        "body": "Dither is for the pixel world: pending and locked states, stepped fades, and the ground the large mascot stands on (as on /sign-in). Graph paper is for study sheets only: never a page, section or panel background. Do not mix them on one object.",
         "section": "elevation"
       }
     ],
     "dos": [
       "**Do** keep every view to one filled primary button; everything else is secondary or quiet.",
       "**Do** carry state with fill plus icon plus words (solid = confirmed, dither = waiting/locked, outline = neutral).",
+      "**Do** set headlines in Manrope 800 on the display steps (36 / 48 / 52 / 72px) with tracking tightening as size grows, and everything else in Instrument Sans.",
+      "**Do** keep the red to one key level and its note per drawn chart.",
+      "**Do** use graph paper only as the ground of a study sheet, and dither only for pending, locked and stepped fades.",
       "**Do** use the dither ramp (levels 2 to 14, 2px cells) wherever a fade is wanted.",
-      "**Do** set the mascot at heights that are multiples of 32 and pixel type on the closed ladder (16 / 20 / 32 / 40 / 48 / 64px).",
+      "**Do** set the mascot at heights that are multiples of 32 and the Manrope wordmark at 16 / 20 / 36px beside the cat at 16 / 20 / 32px.",
       "**Do** mark an action that is not open yet with the pending button plus a note that says when it opens, never with a faded button.",
       "**Do** put UIDs, dates and amounts in Geist Mono with tabular figures.",
       "**Do** declare new color tokens on `:root, [data-theme]` with `light-dark()` so forced themes work on subtrees.",
@@ -512,12 +636,14 @@
     "donts": [
       "**Don't** put eyebrow or kicker labels above headings.",
       "**Don't** use gradient text or CSS gradient fades.",
-      "**Don't** use hard offset shadows, or any shadow on in-flow surfaces; the float shadow is for overlays only.",
+      "**Don't** use hard offset shadows, or any shadow on in-flow UI surfaces; the float shadow is for overlays, the sheet shadow for stacked study sheets only.",
       "**Don't** use glass or backdrop blur.",
       "**Don't** nest panels.",
-      "**Don't** introduce color in this draft; change token values in the color pass instead of adding literals to components.",
-      "**Don't** set body text, labels or controls in Geist Pixel, or render it with smoothing on.",
-      "**Don't** animate pixel devices smoothly; motion moves in hard steps and stops under reduced motion.",
+      "**Don't** use `accent` for UI chrome: buttons, links, focus, badges, borders, errors or UI text.",
+      "**Don't** introduce other UI color in this draft; change token values in the color pass instead of adding literals to components.",
+      "**Don't** set pixel type anywhere in product UI; the cat is the only pixel brand element.",
+      "**Don't** use Caveat outside a study sheet, or graph paper as a page, section or panel background.",
+      "**Don't** animate pixel devices smoothly; pixel motion moves in hard steps and stops under reduced motion.",
       "**Don't** use `faint` for text people need to read."
     ]
   }

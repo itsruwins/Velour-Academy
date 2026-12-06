@@ -35,6 +35,16 @@
   --action: var(--ink);
   --action-ink: var(--canvas);
 
+  /*
+    The one colour: the red of the Velour study sheets. For chart marks and
+    handwritten chart notes (point of control, a key level), never for UI chrome.
+  */
+  --accent: light-dark(#d4372a, #f0604f);
+
+  /* Graph paper: the ground of the drawn study sheets. */
+  --paper: light-dark(#fbfaf7, #141414);
+  --paper-line: light-dark(#ebe7df, #242424);
+
   /* States: grayscale in this draft; meaning is carried by icon + wording */
   --danger: var(--ink);
   --success: var(--ink);
@@ -67,7 +77,12 @@
 
 @theme inline {
   /* Faces (variables come from next/font in app/layout.tsx) */
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    var(--font-manrope), var(--font-instrument-sans), ui-sans-serif, system-ui,
+    sans-serif;
+  --font-hand: var(--font-caveat), "Bradley Hand", cursive;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
   --font-pixel: var(--font-geist-pixel), var(--font-geist-mono), monospace;
 
@@ -85,6 +100,9 @@
   --color-action: var(--action);
   --color-action-ink: var(--action-ink);
   --color-danger: var(--danger);
+  --color-accent: var(--accent);
+  --color-paper: var(--paper);
+  --color-paper-line: var(--paper-line);
   --color-success: var(--success);
 }
 
@@ -129,6 +147,39 @@
   --text-pixel-xl: 4rem; /* 64px: hero wordmark */
   --text-pixel-xl--line-height: 1;
 
+  /*
+    Display steps for Manrope (font-display) at 800, so headlines lead against
+    the light sans. Heavy geometric sans reads loose at display size, so
+    tracking tightens as size grows.
+  */
+  --text-display-sm: 2.25rem; /* 36px: member page titles, section heads on phones */
+  --text-display-sm--line-height: 1.1;
+  --text-display-sm--letter-spacing: -0.02em;
+  --text-display-sm--font-weight: 800;
+  --text-display-md: 3rem; /* 48px: section heads */
+  --text-display-md--line-height: 1.05;
+  --text-display-md--letter-spacing: -0.025em;
+  --text-display-md--font-weight: 800;
+  --text-display-lg: 3.25rem; /* 52px: hero on phones */
+  --text-display-lg--line-height: 1.06;
+  --text-display-lg--letter-spacing: -0.03em;
+  --text-display-lg--font-weight: 800;
+  --text-display-xl: 4.5rem; /* 72px: hero */
+  --text-display-xl--line-height: 1.04;
+  --text-display-xl--letter-spacing: -0.035em;
+  --text-display-xl--font-weight: 800;
+
+  /*
+    Handwritten steps for Caveat (font-hand), only inside the drawn study
+    sheets. Inside an SVG chart these resolve to chart units, so a note stays
+    proportional to the drawing; the larger note step is for phones, where the
+    sheet is drawn small.
+  */
+  --text-note: 1.3125rem; /* 21: chart notes */
+  --text-note-lg: 1.625rem; /* 26: chart notes on phones */
+  --text-hand-md: 2rem; /* 32: sheet titles on phones, side-sheet titles */
+  --text-hand-lg: 2.25rem; /* 36: sheet titles */
+
   /* Radius: sharp family, buttons and fields at md */
   --radius-sm: 4px;
   --radius-md: 6px;
@@ -163,6 +214,19 @@
     }
     to {
       clip-path: inset(0);
+    }
+  }
+
+  /*
+    The hero's lesson sheets fan out from a neat, centred stack, once, on load.
+    No "to" frame: each sheet ends on its own translate, rotate and scale
+    (Tailwind sets these as separate properties), so the fan lives in markup.
+  */
+  @keyframes sheet-fan {
+    from {
+      translate: -50% 1.5rem;
+      rotate: 0deg;
+      scale: 0.96;
     }
   }
 
@@ -239,6 +303,15 @@
 
 @layer utilities {
   /* Pixel face: keep its square edges crisp instead of smoothing them */
+  /* Graph paper, 24px squares, for the drawn study sheets. */
+  .bg-graph {
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--paper-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper-line) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
   .font-pixel {
     font-family: var(--font-pixel);
     -webkit-font-smoothing: none;
@@ -251,5 +324,77 @@
   .pixelated {
     image-rendering: pixelated;
     shape-rendering: crispEdges;
+  }
+}
+
+/*
+  Theme reveal. ThemeToggle swaps the theme inside a view transition and puts the
+  click point on --theme-reveal-x/y. The old page stays still underneath while the
+  new theme grows over it as a soft-edged circle from that point, clearing a slight
+  blur as it goes. Most of the sweep lands early on the ease-out curve; the long
+  tail is the circle settling past the far corner. The radius is a registered
+  property so it can animate inside the mask's gradient.
+*/
+@property --theme-reveal-radius {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes theme-circle-reveal {
+  from {
+    --theme-reveal-radius: 0px;
+    filter: blur(8px);
+  }
+  to {
+    --theme-reveal-radius: 150vmax;
+    filter: blur(0);
+  }
+}
+
+@keyframes theme-icon-in {
+  from {
+    opacity: 0;
+    transform: rotate(-40deg) scale(0.7);
+  }
+}
+
+::view-transition-group(root) {
+  animation-duration: 2s;
+  animation-timing-function: var(--ease-out-expo);
+}
+
+::view-transition-old(root) {
+  z-index: -1;
+  animation: none;
+}
+
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  mask-image: radial-gradient(
+    circle at var(--theme-reveal-x, 50vw) var(--theme-reveal-y, 50vh),
+    #000 0 var(--theme-reveal-radius),
+    transparent calc(var(--theme-reveal-radius) + 32px)
+  );
+  animation: theme-circle-reveal 2s var(--ease-out-expo) both;
+}
+
+/* The overlay would swallow clicks for the whole 2s; let them reach the live page. */
+::view-transition {
+  pointer-events: none;
+}
+
+.theme-icon-in {
+  animation: theme-icon-in 400ms var(--ease-out-expo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+
+  .theme-icon-in {
+    animation: none;
   }
 }

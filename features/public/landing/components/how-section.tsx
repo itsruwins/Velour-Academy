@@ -24,7 +24,10 @@ export function HowSection() {
             key={step.title}
             className="grid grid-cols-[3rem_1fr] gap-x-4 py-7 sm:grid-cols-[10rem_1fr] sm:gap-x-6"
           >
-            <span aria-hidden="true" className="font-pixel text-pixel-sm">
+            <span
+              aria-hidden="true"
+              className="font-display text-display-sm leading-none tabular-nums"
+            >
               {index + 1}
             </span>
             <div className="grid gap-2">

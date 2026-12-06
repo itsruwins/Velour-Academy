@@ -1,6 +1,6 @@
 import { AboutSection } from "./about-section";
 import { ClosingBand } from "./closing-band";
-import { HeroLedger } from "./hero-ledger";
+import { HeroStack } from "./hero-stack";
 import { HowSection } from "./how-section";
 import { InsideSection } from "./inside-section";
 import { QuestionsSection } from "./questions-section";
@@ -12,7 +12,7 @@ export function LandingPage() {
     <>
       <SiteHeader />
       <main id="main">
-        <HeroLedger />
+        <HeroStack />
         <AboutSection />
         <InsideSection />
         <HowSection />

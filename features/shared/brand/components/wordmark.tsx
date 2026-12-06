@@ -8,11 +8,12 @@ type WordmarkProps = {
   className?: string;
 };
 
-// Pixel text sizes stay on 4px steps so the glyph grid lands on whole pixels.
+// The name is set a step larger than the cat, since lowercase letters sit
+// smaller than the cat's full pixel height.
 const sizes = {
-  sm: { text: "text-base", cat: 16, gap: "gap-2" },
-  md: { text: "text-xl", cat: 20, gap: "gap-2.5" },
-  lg: { text: "text-pixel-sm", cat: 32, gap: "gap-3" },
+  sm: { text: "text-base", cat: 16, gap: "gap-1.5" },
+  md: { text: "text-xl", cat: 20, gap: "gap-2" },
+  lg: { text: "text-display-sm", cat: 32, gap: "gap-3" },
 } as const;
 
 export function Wordmark({
@@ -25,7 +26,12 @@ export function Wordmark({
   return (
     <span className={cn("inline-flex items-center text-ink", s.gap, className)}>
       {withMascot ? <Mascot size={s.cat} /> : null}
-      <span className={cn("font-pixel uppercase leading-none", s.text)}>
+      <span
+        className={cn(
+          "font-display leading-none font-extrabold tracking-[-0.03em]",
+          s.text,
+        )}
+      >
         Velour
       </span>
     </span>

@@ -20,7 +20,12 @@ type MascotProps = {
 // The two eye gaps (columns 18 and 23, rows 11-13), filled in to close the eyes.
 const EYELIDS = "M18 11h1v3h-1zM23 11h1v3h-1z";
 
-export function Mascot({ size = 32, label, className, blink = false }: MascotProps) {
+export function Mascot({
+  size = 32,
+  label,
+  className,
+  blink = false,
+}: MascotProps) {
   const width = (size * MASCOT_GRID.width) / MASCOT_GRID.height;
 
   return (

@@ -3,7 +3,9 @@
 
 function required(name: string, value: string | undefined): string {
   if (!value) {
-    throw new Error(`Missing environment variable ${name}. Add it to .env.local.`);
+    throw new Error(
+      `Missing environment variable ${name}. Add it to .env.local.`,
+    );
   }
   return value;
 }

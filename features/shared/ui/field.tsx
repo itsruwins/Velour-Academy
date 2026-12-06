@@ -3,7 +3,12 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export function Label({ className, ...props }: ComponentProps<"label">) {
-  return <label className={cn("text-sm font-medium text-ink", className)} {...props} />;
+  return (
+    <label
+      className={cn("text-sm font-medium text-ink", className)}
+      {...props}
+    />
+  );
 }
 
 const controlBase = [
@@ -16,12 +21,27 @@ const controlBase = [
   "aria-invalid:border-danger aria-invalid:shadow-[0_0_0_1px_var(--danger)]",
 ];
 
-export function Input({ className, type = "text", ...props }: ComponentProps<"input">) {
-  return <input type={type} className={cn(controlBase, "h-12", className)} {...props} />;
+export function Input({
+  className,
+  type = "text",
+  ...props
+}: ComponentProps<"input">) {
+  return (
+    <input
+      type={type}
+      className={cn(controlBase, "h-12", className)}
+      {...props}
+    />
+  );
 }
 
 export function Textarea({ className, ...props }: ComponentProps<"textarea">) {
-  return <textarea className={cn(controlBase, "min-h-28 py-3", className)} {...props} />;
+  return (
+    <textarea
+      className={cn(controlBase, "min-h-28 py-3", className)}
+      {...props}
+    />
+  );
 }
 
 type FieldProps = {
@@ -39,13 +59,23 @@ type FieldProps = {
  * Label above, control, then hint or error below. The control itself must set
  * `id`, `aria-describedby={describedBy(id, hint, error)}` and `aria-invalid`.
  */
-export function Field({ id, label, hint, error, className, children }: FieldProps) {
+export function Field({
+  id,
+  label,
+  hint,
+  error,
+  className,
+  children,
+}: FieldProps) {
   return (
     <div className={cn("grid gap-2", className)}>
       <Label htmlFor={id}>{label}</Label>
       {children}
       {error ? (
-        <p id={`${id}-error`} className="flex items-start gap-1.5 text-sm font-medium text-danger">
+        <p
+          id={`${id}-error`}
+          className="flex items-start gap-1.5 text-sm font-medium text-danger"
+        >
           <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
           <span>{error}</span>
         </p>

@@ -617,6 +617,17 @@ confirmed decision without asking.
                                       button, broker names without referral links, premium mentioned without a
                                       price. Copy stays neutral on free-material eligibility until it is decided
 
+  Auth implementation (Phase 4)       Supabase Auth with Discord (identify, email). proxy.ts refreshes the session;
+                                      features/shared/auth/data.ts is the one trusted current-user check. After
+                                      sign-in members land on /dashboard (confirmed 2026-12-07)
+
+  Discord profile fields              Synced after each sign-in by the server using SUPABASE_SECRET_KEY, from the
+                                      Supabase identity (not user_metadata), in the server-only lib/supabase/admin.ts
+                                      (approved 2026-12-07). display_name is only filled when empty
+
+  Disabled accounts                   Signed out and shown "This account has been disabled" on /sign-in; no member
+                                      page opens (confirmed 2026-12-07)
+
   Landing copy to confirm             Footer disclaimer ("educational community, not financial advice, trading
                                       carries risk"); Discord invite link, broker sign-up links and premium price
                                       still to be supplied

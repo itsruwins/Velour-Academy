@@ -19,7 +19,12 @@ type PanelHeaderProps = {
   className?: string;
 };
 
-export function PanelHeader({ title, description, action, className }: PanelHeaderProps) {
+export function PanelHeader({
+  title,
+  description,
+  action,
+  className,
+}: PanelHeaderProps) {
   return (
     <header
       className={cn(
@@ -28,8 +33,12 @@ export function PanelHeader({ title, description, action, className }: PanelHead
       )}
     >
       <div className="grid min-w-0 gap-1">
-        <h2 className="text-lg font-semibold leading-snug tracking-[-0.01em] text-ink">{title}</h2>
-        {description ? <p className="max-w-[62ch] text-sm text-muted">{description}</p> : null}
+        <h2 className="text-lg font-semibold leading-snug tracking-[-0.01em] text-ink">
+          {title}
+        </h2>
+        {description ? (
+          <p className="max-w-[62ch] text-sm text-muted">{description}</p>
+        ) : null}
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}
     </header>

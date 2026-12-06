@@ -1,4 +1,10 @@
-import { CircleCheck, Inbox, LockKeyhole, TriangleAlert, type LucideIcon } from "lucide-react";
+import {
+  CircleCheck,
+  Inbox,
+  LockKeyhole,
+  TriangleAlert,
+  type LucideIcon,
+} from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Dither } from "./dither";
@@ -40,21 +46,32 @@ export function StateNotice({
   const role = live ? (kind === "error" ? "alert" : "status") : undefined;
 
   return (
-    <div role={role} className={cn("flex flex-col items-start gap-4 py-2", className)}>
+    <div
+      role={role}
+      className={cn("flex flex-col items-start gap-4 py-2", className)}
+    >
       <span
         className={cn(
           "relative isolate grid size-10 place-items-center overflow-hidden rounded-md border",
-          kind === "error" ? "border-ink bg-surface" : "border-line-strong bg-surface",
+          kind === "error"
+            ? "border-ink bg-surface"
+            : "border-line-strong bg-surface",
         )}
       >
         {kind === "locked" ? (
           <Dither level={4} className="absolute inset-0 -z-10 text-ink/30" />
         ) : null}
-        <Icon aria-hidden="true" className="size-5 text-ink" strokeWidth={1.75} />
+        <Icon
+          aria-hidden="true"
+          className="size-5 text-ink"
+          strokeWidth={1.75}
+        />
       </span>
       <div className="grid max-w-[52ch] gap-1.5">
         <p className="text-base font-semibold text-ink">{title}</p>
-        {children ? <div className="text-base text-ink-2">{children}</div> : null}
+        {children ? (
+          <div className="text-base text-ink-2">{children}</div>
+        ) : null}
       </div>
       {actions ? <div className="flex flex-wrap gap-3">{actions}</div> : null}
     </div>

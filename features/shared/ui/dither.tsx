@@ -25,7 +25,13 @@ export function Dither({ level, cell = 2, className }: DitherProps) {
     WebkitMaskSize: `${cell * 4}px ${cell * 4}px`,
   } as CSSProperties;
 
-  return <div aria-hidden="true" className={cn("bg-current", className)} style={style} />;
+  return (
+    <div
+      aria-hidden="true"
+      className={cn("bg-current", className)}
+      style={style}
+    />
+  );
 }
 
 type DitherRampProps = {
@@ -38,7 +44,12 @@ type DitherRampProps = {
 };
 
 /** A stepped fade from dense to sparse, built from whole dither bands (no gradients). */
-export function DitherRamp({ dense = "bottom", steps = 5, cell = 2, className }: DitherRampProps) {
+export function DitherRamp({
+  dense = "bottom",
+  steps = 5,
+  cell = 2,
+  className,
+}: DitherRampProps) {
   const count = Math.min(7, Math.max(2, steps));
   // Evenly spaced levels from sparsest to densest, always including both ends.
   const picked = Array.from(

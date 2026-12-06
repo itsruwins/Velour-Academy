@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Wordmark } from "@/features/shared/brand/components/wordmark";
+import { buttonVariants } from "@/features/shared/ui/button";
 
 export const sectionLinks = [
   { href: "#about", label: "About" },
@@ -16,8 +17,8 @@ export function SiteHeader() {
       >
         Skip to content
       </a>
-      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-6 border-b border-line">
-        <Link href="/" aria-label="Velour home" className="rounded-sm">
+      <div className="mx-auto flex h-20 max-w-6xl items-center gap-6 border-b border-line">
+        <Link href="/" aria-label="Velour home" className="mr-auto rounded-sm">
           <Wordmark />
         </Link>
         <nav aria-label="Sections" className="hidden sm:block">
@@ -34,6 +35,12 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
+        <Link
+          href="/sign-in"
+          className={buttonVariants({ variant: "secondary", size: "sm" })}
+        >
+          Sign in
+        </Link>
       </div>
     </header>
   );

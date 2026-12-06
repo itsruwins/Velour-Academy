@@ -15,13 +15,19 @@ const sizes = {
   lg: { text: "text-pixel-sm", cat: 32, gap: "gap-3" },
 } as const;
 
-export function Wordmark({ size = "md", withMascot = true, className }: WordmarkProps) {
+export function Wordmark({
+  size = "md",
+  withMascot = true,
+  className,
+}: WordmarkProps) {
   const s = sizes[size];
 
   return (
     <span className={cn("inline-flex items-center text-ink", s.gap, className)}>
       {withMascot ? <Mascot size={s.cat} /> : null}
-      <span className={cn("font-pixel uppercase leading-none", s.text)}>Velour</span>
+      <span className={cn("font-pixel uppercase leading-none", s.text)}>
+        Velour
+      </span>
     </span>
   );
 }

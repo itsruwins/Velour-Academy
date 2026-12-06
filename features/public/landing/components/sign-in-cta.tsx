@@ -1,29 +1,17 @@
-import { Button } from "@/features/shared/ui/button";
-import { PixelArrowRight } from "@/features/shared/ui/pixel-icon";
-import { cn } from "@/lib/utils";
+import { SignInForm } from "@/features/shared/auth/components/sign-in-form";
 
 type SignInCtaProps = {
-  /** Unique per page: the note that explains why the button is not live yet. */
+  /** Unique per page: the note beside the button. */
   noteId: string;
   className?: string;
 };
 
-/**
- * The page's one primary action. Discord sign-in is wired up in Phase 4; until
- * then the button is disabled and says so, rather than looking live and doing nothing.
- */
+/** The page's one primary action: Discord sign-in, then the dashboard. */
 export function SignInCta({ noteId, className }: SignInCtaProps) {
   return (
-    <div
-      className={cn("flex flex-wrap items-center gap-x-4 gap-y-2", className)}
-    >
-      <Button variant="pending" disabled aria-describedby={noteId}>
-        Sign in with Discord
-        <PixelArrowRight />
-      </Button>
-      <p id={noteId} className="text-sm text-muted">
-        Sign-in opens soon.
-      </p>
-    </div>
+    <SignInForm
+      note={{ id: noteId, text: "No password. You confirm on Discord." }}
+      className={className}
+    />
   );
 }

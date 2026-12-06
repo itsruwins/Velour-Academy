@@ -19,7 +19,25 @@ colors:
 typography:
   display-pixel:
     fontFamily: "Geist Pixel, Geist Mono, ui-monospace, monospace"
+    fontSize: "4rem"
+    fontWeight: 400
+    lineHeight: 1
+    letterSpacing: "0em"
+  display-pixel-sm:
+    fontFamily: "Geist Pixel, Geist Mono, ui-monospace, monospace"
     fontSize: "3rem"
+    fontWeight: 400
+    lineHeight: 1
+    letterSpacing: "0em"
+  pixel-close:
+    fontFamily: "Geist Pixel, Geist Mono, ui-monospace, monospace"
+    fontSize: "2.5rem"
+    fontWeight: 400
+    lineHeight: 1.1
+    letterSpacing: "0em"
+  pixel-head:
+    fontFamily: "Geist Pixel, Geist Mono, ui-monospace, monospace"
+    fontSize: "2rem"
     fontWeight: 400
     lineHeight: 1
     letterSpacing: "0em"
@@ -117,6 +135,12 @@ components:
   button-quiet-hover:
     backgroundColor: "{colors.raised}"
     textColor: "{colors.ink}"
+  button-pending:
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.md}"
+    padding: "0 24px"
+    height: "44px"
   button-sm:
     typography: "{typography.secondary}"
     rounded: "{rounded.md}"
@@ -168,7 +192,7 @@ components:
 
 Velour is a key, not a storefront: a member arrives from Discord, proves who they are, and goes back. The visual world is built to match that errand. It is grayscale, flat and quiet, set in Geist on a near-white or near-black ground that follows the visitor's system theme. Hairlines do the structural work; there is one container, one button pair and one floating shadow. Density is calm but not sparse, closer to a spec sheet than to a marketing page.
 
-The personality lives in two bitmap devices and nowhere else. The white pixel cat, traced to its own 29 by 32 grid, is the brand's face. The 1-bit Bayer dither, the way monochrome pixel art made its grays, stands in for every gradient and marks anything that is waiting or locked. Geist Pixel speaks for the brand at display size, with smoothing turned off so its square edges stay square. Everything else is plain, legible UI.
+The personality lives in two bitmap devices, plus a handful of pixel icons, and nowhere else. The white pixel cat, traced to its own 29 by 32 grid, is the brand's face. The 1-bit Bayer dither, the way monochrome pixel art made its grays, stands in for every gradient and marks anything that is waiting or locked. Geist Pixel speaks for the brand at display size, with smoothing turned off so its square edges stay square. Everything else is plain, legible UI.
 
 This is a black-and-white first draft by the user's instruction. Semantic color roles already exist so a later color pass changes values, not components. Rejected outright in this world: eyebrow or kicker labels above headings, gradient text, hard offset shadows, and glass.
 
@@ -177,7 +201,7 @@ This is a black-and-white first draft by the user's instruction. Semantic color 
 - Theme follows the system; `data-theme="light|dark"` forces it on the page or any subtree.
 - Hairline structure, one container style, one float shadow for overlays only.
 - Sharp radius family (4/6/8px).
-- Pixel accents only: the mascot, the dither, and Geist Pixel at display size.
+- Pixel accents only: the mascot, the dither, Geist Pixel at 32px and up, and a small set of pixel icons where the pixel world speaks.
 - Geist Mono for data only (UIDs, dates, numbers, tabular figures).
 
 ## Colors
@@ -215,11 +239,13 @@ A two-ended grayscale with four grounds, four inks and two lines, each defined o
 **Body Font:** Geist (with ui-sans-serif, system-ui)
 **Label/Mono Font:** Geist Mono (with ui-monospace, SF Mono), data only
 
-**Character:** One family in three voices. Geist does the reading and the UI with Apple-style optics: tracking tightens as size grows and line height loosens as it shrinks. Geist Pixel is the brand speaking, rare and uppercase. Geist Mono is the ledger.
+**Character:** One family in three voices. Geist does the reading and the UI with Apple-style optics: tracking tightens as size grows and line height loosens as it shrinks. Geist Pixel is the brand speaking: uppercase for the wordmark, mixed case for section heads, step numerals and closing lines. Geist Mono is the ledger.
 
 ### Hierarchy
-- **Display Pixel** (400, 48px rising to 64px on wide screens, line-height 1, uppercase): a single brand-voice heading on internal or brand surfaces. Rendered with font smoothing off, no kerning, zero tracking.
-- **Wordmark** (Geist Pixel 400, 16 / 20 / 32px on 4px steps, uppercase): "VELOUR", optionally beside the mascot at the matching size.
+- **Display Pixel** (400, 48px below 640px rising to 64px, line-height 1, uppercase): the hero wordmark "VELOUR" set as the first line of the page h1. Rendered with font smoothing off, no kerning, zero tracking.
+- **Pixel Close** (400, 40px, line-height 1.1, mixed case): a page's closing line; 32px below 640px. Capped near 18ch.
+- **Pixel Head** (400, 32px, line-height 1, mixed case): section heads in the ledger's left column ("What is Velour?", "Questions") and step numerals in ordered ledgers.
+- **Wordmark** (Geist Pixel 400, 16 / 20 / 32px, uppercase): "VELOUR", optionally beside the mascot at the matching size. The 32px step shares the Pixel Head token.
 - **Headline** (Geist 600, 48px / 40px on small screens, line-height 1.05 to 1.1, tracking -0.03em to -0.025em): page headlines. Balanced wrapping.
 - **Title** (600, 24px to 32px, line-height 1.3 to 1.15): section headings.
 - **Panel Title** (600, 18px, tight leading, -0.01em): the heading inside a panel header.
@@ -232,7 +258,7 @@ A two-ended grayscale with four grounds, four inks and two lines, each defined o
 ### Named Rules
 **The Sixteen Floor Rule.** Text people read is 16px or larger. 14px and 13px are for labels and meta only.
 
-**The Pixel Restraint Rule.** Geist Pixel appears at 20px or more, on whole-pixel 4px steps, always uppercase, always through the pixel utility (smoothing off). The one exception is the small 16px wordmark. Never set body, labels or controls in it.
+**The Pixel Restraint Rule.** Geist Pixel appears at 20px or more, on whole-pixel 4px steps, always through the pixel utility (smoothing off), with zero tracking. The one exception is the small 16px wordmark. The ladder is closed: 16 / 20 / 32px for the wordmark, 32 / 40 / 48 / 64px for display (pixel sm / md / lg / xl). The wordmark is uppercase; heads, numerals and closing lines at 32px or more are mixed case. Never set body, labels or controls in it.
 
 **The Ledger Rule.** Geist Mono is for data, not decoration. If a value is not a number, ID or date, it is not mono.
 
@@ -266,6 +292,8 @@ Plain and firm; the press is felt, not animated in.
 - **Quiet:** no ground or border, second-ink text; hover gives a raised fill and full ink. For toolbars and icon buttons only. Icon buttons are 44px square (36px small).
 - **Press:** scales to 0.97 on pointer-down in 75ms; other transitions are 150ms on an expo ease-out.
 - **Loading:** the label keeps its width but goes invisible, a pixel spinner sits centered, and the button stays at full contrast while blocking repeat submits. Only a truly disabled button fades (45% opacity).
+- **Pending:** an action that exists but is not open yet. Control-line border, full-contrast ink label over a dither-4 fill (ink at 20%), same size and shape as the others. Always used with `disabled` and an `aria-describedby` note beside it saying when it opens. It never takes the 45% fade: waiting is dither plus words, not a faded slab. It may stand in for the view's primary action while that action is closed.
+- **Icons:** 18px (1.125em) inside a button. A pixel icon goes on the call to action (see Pixel Icons for where else they appear); Lucide elsewhere.
 - **Focus:** the global 2px action-colored outline, offset 2px.
 
 ### Chips (Badges)
@@ -285,16 +313,21 @@ Plain and firm; the press is felt, not animated in.
 - **Error / Disabled:** error swaps the hint for a 14px medium line under the field, led by an alert icon, and gives the field a danger border and ring. Disabled fields take the raised ground and muted text.
 
 ### Navigation
-No navigation pattern is built yet. The only header is the wordmark at the top left of the page column, 24px from the top.
+- **Style:** an 80px header inside the page column, closed by a hairline: the 20px wordmark (with its cat) at left as the home link, section anchors at right.
+- **Links:** 14px medium second ink, 32px apart, no underline; hover goes to full ink in 150ms. Hidden below 640px, where the page is one scroll.
+- **Skip link:** an ink pill (6px radius, canvas text) that appears top left on focus.
 
 ### State Notice (signature)
 The empty, locked, error and success states share one shape: a 40px icon tile (6px radius, control-line border; ink border for error; dither fill behind the icon for locked), a 16px semibold title, one or two sentences in second ink capped at 52ch, and up to two actions with the way forward first. Errors announce as alerts, other results as status.
 
 ### Mascot and Wordmark (signature)
-The white pixel cat, drawn in currentColor from its 29 by 32 grid with crisp edges. Hero size is 128px. When it appears large on a screen, the wordmark drops its own small cat.
+The white pixel cat, drawn in currentColor from its 29 by 32 grid with crisp edges. The ladder runs on multiples of 32: 16 / 20 / 32px beside the wordmark, 128px on phones and in closing bands, 192px from 1024px and 256px from 1280px in a hero. At 128px and up it stands on a dither ground (a stepped ramp, dense at the bottom) and may blink: the eyelids fill for about 0.2s every 7s. When it appears large on a screen, the wordmark drops its own small cat.
+
+### Pixel Icons (signature)
+A small authored set (arrow right, plus, minus on a 9 by 9 grid; lock on a 7 by 7 grid), drawn as crisp-edged SVG in currentColor and sized so each cell lands on whole 2px blocks (18px and 14px). They appear only where the pixel world speaks: the call to action, disclosure rows (plus closed, minus open), and the locked dither badge. Lucide covers every other icon.
 
 ### Dither and Pixel Spinner (signature)
-The dither is a 4x4 Bayer mask in currentColor, at levels 2 to 14 of 16, used as texture behind locked or pending content and as a stepped ramp at the base of a page. The pixel spinner lights eight cells around a 3x3 ring in turn (800ms loop) and stops under reduced motion. Skeletons are raised blocks with a gentle pulse, sized to the content they replace.
+The dither is a 4x4 Bayer mask in currentColor, at levels 2 to 14 of 16, used as texture behind locked or pending content and as a stepped ramp at the base of a page. The pixel spinner lights eight cells around a 3x3 ring in turn (800ms loop) and stops under reduced motion. A dither ground may rise into place once on load: four hard steps over 360ms, starting half drawn so the dense bands show on the first frame. It is off under reduced motion. Skeletons are raised blocks with a gentle pulse, sized to the content they replace.
 
 ## Do's and Don'ts
 
@@ -302,7 +335,8 @@ The dither is a 4x4 Bayer mask in currentColor, at levels 2 to 14 of 16, used as
 - **Do** keep every view to one filled primary button; everything else is secondary or quiet.
 - **Do** carry state with fill plus icon plus words (solid = confirmed, dither = waiting/locked, outline = neutral).
 - **Do** use the dither ramp (levels 2 to 14, 2px cells) wherever a fade is wanted.
-- **Do** set the mascot at heights that are multiples of 32 and pixel type on 4px steps at 20px or more.
+- **Do** set the mascot at heights that are multiples of 32 and pixel type on the closed ladder (16 / 20 / 32 / 40 / 48 / 64px).
+- **Do** mark an action that is not open yet with the pending button plus a note that says when it opens, never with a faded button.
 - **Do** put UIDs, dates and amounts in Geist Mono with tabular figures.
 - **Do** declare new color tokens on `:root, [data-theme]` with `light-dark()` so forced themes work on subtrees.
 - **Do** keep reading text at 16px or more and give every field a visible label.
@@ -315,4 +349,5 @@ The dither is a 4x4 Bayer mask in currentColor, at levels 2 to 14 of 16, used as
 - **Don't** nest panels.
 - **Don't** introduce color in this draft; change token values in the color pass instead of adding literals to components.
 - **Don't** set body text, labels or controls in Geist Pixel, or render it with smoothing on.
+- **Don't** animate pixel devices smoothly; motion moves in hard steps and stops under reduced motion.
 - **Don't** use `faint` for text people need to read.

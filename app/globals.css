@@ -116,6 +116,19 @@
   --text-5xl--line-height: 1.05;
   --text-5xl--letter-spacing: -0.03em;
 
+  /*
+    Pixel display steps for Geist Pixel (font-pixel). Its glyphs sit on a grid,
+    so these stay on 8px multiples and carry no tracking.
+  */
+  --text-pixel-sm: 2rem; /* 32px: section heads, step numbers, large wordmark */
+  --text-pixel-sm--line-height: 1;
+  --text-pixel-md: 2.5rem; /* 40px: the closing line */
+  --text-pixel-md--line-height: 1.1;
+  --text-pixel-lg: 3rem; /* 48px: hero wordmark on phones */
+  --text-pixel-lg--line-height: 1;
+  --text-pixel-xl: 4rem; /* 64px: hero wordmark */
+  --text-pixel-xl--line-height: 1;
+
   /* Radius: sharp family, buttons and fields at md */
   --radius-sm: 4px;
   --radius-md: 6px;
@@ -136,6 +149,35 @@
     13%,
     100% {
       opacity: 0.2;
+    }
+  }
+
+  /*
+    A dither field rising into place in hard pixel bands (use with steps()).
+    It starts half drawn, so the dense bands are visible on the very first frame.
+  */
+  @keyframes px-rise {
+    from {
+      clip-path: inset(50% 0 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  /* The mascot's eyes close for a fifth of a second near the end of each cycle. */
+  @keyframes px-blink {
+    0%,
+    94% {
+      opacity: 0;
+    }
+    94.01%,
+    97% {
+      opacity: 1;
+    }
+    97.01%,
+    100% {
+      opacity: 0;
     }
   }
 }

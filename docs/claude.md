@@ -612,6 +612,15 @@ confirmed decision without asking.
 
   Bitunix activity data source        OPEN: flagged in the PDF. Ask before Phase 6
 
+  Landing page (Phase 3)              Ledger layout, chosen on the Impeccable decision page (2026-12-07). One
+                                      action: Sign in with Discord (disabled until Phase 4). No Discord invite
+                                      button, broker names without referral links, premium mentioned without a
+                                      price. Copy stays neutral on free-material eligibility until it is decided
+
+  Landing copy to confirm             Footer disclaimer ("educational community, not financial advice, trading
+                                      carries risk"); Discord invite link, broker sign-up links and premium price
+                                      still to be supplied
+
   Payments                            PayMongo, one-time purchase
 
   Premium activation                  Verified server-side webhook

@@ -12,7 +12,7 @@ type WordmarkProps = {
 const sizes = {
   sm: { text: "text-base", cat: 16, gap: "gap-2" },
   md: { text: "text-xl", cat: 20, gap: "gap-2.5" },
-  lg: { text: "text-[2rem] leading-none", cat: 32, gap: "gap-3" },
+  lg: { text: "text-pixel-sm", cat: 32, gap: "gap-3" },
 } as const;
 
 export function Wordmark({ size = "md", withMascot = true, className }: WordmarkProps) {

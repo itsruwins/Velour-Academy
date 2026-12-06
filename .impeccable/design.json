@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T00:00:00Z",
+  "generatedAt": "2026-12-07T12:00:00Z",
   "title": "Design System: Velour",
   "extensions": {
     "colorMeta": {
@@ -223,11 +223,23 @@
     "typographyMeta": {
       "display-pixel": {
         "displayName": "Display Pixel",
-        "purpose": "One brand-voice heading, 48-64px, uppercase, smoothing off."
+        "purpose": "Hero wordmark VELOUR as the h1's first line: 64px (pixel-xl), uppercase, smoothing off."
+      },
+      "display-pixel-sm": {
+        "displayName": "Display Pixel Small",
+        "purpose": "Hero wordmark below 640px: 48px (pixel-lg)."
+      },
+      "pixel-close": {
+        "displayName": "Pixel Close",
+        "purpose": "A page's closing line: 40px (pixel-md), mixed case, 32px below 640px."
+      },
+      "pixel-head": {
+        "displayName": "Pixel Head",
+        "purpose": "Section heads and step numerals: 32px (pixel-sm), mixed case; also the large wordmark."
       },
       "wordmark": {
         "displayName": "Wordmark",
-        "purpose": "VELOUR in Geist Pixel at 16/20/32px, beside the mascot."
+        "purpose": "VELOUR in Geist Pixel at 16/20/32px, uppercase, beside the mascot."
       },
       "headline": {
         "displayName": "Headline",
@@ -300,8 +312,18 @@
         "purpose": "Pixel spinner; stops under reduced motion."
       },
       {
+        "name": "px-rise",
+        "value": "clip-path inset(50% 0 0 0) to inset(0), 360ms steps(4, end), both, once",
+        "purpose": "A dither ground rising into place on load in four hard bands, half drawn on the first frame. Off under reduced motion."
+      },
+      {
+        "name": "px-blink",
+        "value": "7s linear infinite; eyelids opaque from 94% to 97% (about 0.2s)",
+        "purpose": "The mascot's eyes close briefly (blink prop). Off under reduced motion."
+      },
+      {
         "name": "reduced-motion",
-        "value": "animations and transitions collapse to 0.01ms",
+        "value": "animations and transitions collapse to 0.01ms; px-rise, px-blink and px-chase are motion-safe only",
         "purpose": "Global honor of prefers-reduced-motion."
       }
     ],
@@ -327,8 +349,10 @@
         14
       ],
       "ditherMatrix": "4x4 Bayer, n/16 cells on, CSS masks --dither-N",
-      "mascotGrid": "29x32, heights in multiples of 32",
-      "pixelTypeSteps": "4px, 20px minimum (16px small wordmark only)"
+      "mascotGrid": "29x32, heights in multiples of 32: 16/20/32 with the wordmark; 128 (phones, closing bands), 192 (1024px+), 256 (1280px+) on dither grounds",
+      "pixelTypeSteps": "wordmark 16/20/32px; display 32/40/48/64px (text-pixel-sm/md/lg/xl, line-heights 1/1.1/1/1); 20px minimum except the 16px wordmark",
+      "pixelTypeCase": "uppercase for the wordmark; mixed case for heads, numerals and closing lines",
+      "pixelIcons": "authored crispEdges SVG in currentColor: arrow-right, plus, minus on 9x9 (18px = 2px cells); lock on 7x7 (14px = 2px cells). Only on calls to action, disclosure rows and the locked badge; Lucide elsewhere"
     },
     "theming": {
       "mode": "system via color-scheme: light dark",
@@ -364,6 +388,14 @@
       "description": "Toolbar and icon buttons only.",
       "html": "<button class=\"ds-btn ds-btn-quiet\" aria-label=\"Next\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
       "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 24px;border-radius:6px;font:500 16px/1 var(--font-geist-sans),system-ui,sans-serif;border:1px solid transparent;cursor:pointer;transition:background-color 150ms cubic-bezier(0.16,1,0.3,1),border-color 150ms cubic-bezier(0.16,1,0.3,1),color 150ms cubic-bezier(0.16,1,0.3,1),transform 150ms cubic-bezier(0.16,1,0.3,1);} .ds-btn:active{transform:scale(0.97);transition-duration:75ms;} .ds-btn:focus-visible{outline:2px solid var(--action);outline-offset:2px;} .ds-btn-quiet{background:transparent;color:var(--ink-2);width:44px;padding:0;} .ds-btn-quiet:hover{background:var(--raised);color:var(--ink);}"
+    },
+    {
+      "name": "Pending Button",
+      "kind": "button",
+      "refersTo": "button-pending",
+      "description": "An action that exists but is not open yet: dither fill, full-contrast label, disabled, with a note that says when it opens. Never faded.",
+      "html": "<div class=\"ds-pending-row\"><button class=\"ds-btn ds-btn-pending\" disabled aria-describedby=\"ds-pending-note\"><span class=\"ds-btn-dither\" aria-hidden=\"true\"></span>Sign in with Discord<svg class=\"ds-px\" viewBox=\"0 0 9 9\" fill=\"currentColor\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 4h6v1H1zM5 2h1v1H5zM6 3h1v1H6zM7 4h1v1H7zM6 5h1v1H6zM5 6h1v1H5z\"/></svg></button><p id=\"ds-pending-note\" class=\"ds-pending-note\">Sign-in opens soon.</p></div>",
+      "css": ".ds-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 24px;border-radius:6px;font:500 16px/1 var(--font-geist-sans),system-ui,sans-serif;border:1px solid transparent;cursor:pointer;transition:background-color 150ms cubic-bezier(0.16,1,0.3,1),border-color 150ms cubic-bezier(0.16,1,0.3,1),color 150ms cubic-bezier(0.16,1,0.3,1),transform 150ms cubic-bezier(0.16,1,0.3,1);} .ds-btn:focus-visible{outline:2px solid var(--action);outline-offset:2px;} .ds-btn-pending{isolation:isolate;border-color:var(--line-strong);background:transparent;color:var(--ink);cursor:not-allowed;opacity:1;} .ds-btn-dither{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:color-mix(in srgb,var(--ink) 20%,transparent);mask-image:var(--dither-4);-webkit-mask-image:var(--dither-4);mask-size:8px 8px;-webkit-mask-size:8px 8px;} .ds-px{width:18px;height:18px;flex-shrink:0;} .ds-pending-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-family:var(--font-geist-sans),system-ui,sans-serif;} .ds-pending-note{margin:0;font-size:14px;color:var(--muted);}"
     },
     {
       "name": "Text Field",
@@ -404,17 +436,25 @@
       "description": "Stepped fade from whole Bayer bands (levels 2 to 14), used instead of gradients.",
       "html": "<div class=\"ds-ramp\"><i style=\"--m:var(--dither-2)\"></i><i style=\"--m:var(--dither-4)\"></i><i style=\"--m:var(--dither-8)\"></i><i style=\"--m:var(--dither-10)\"></i><i style=\"--m:var(--dither-12)\"></i><i style=\"--m:var(--dither-14)\"></i></div>",
       "css": ".ds-ramp{display:flex;flex-direction:column;height:112px;color:color-mix(in srgb,var(--ink) 70%,transparent);} .ds-ramp i{flex:1;background:currentColor;mask-image:var(--m);-webkit-mask-image:var(--m);mask-size:8px 8px;-webkit-mask-size:8px 8px;}"
+    },
+    {
+      "name": "Pixel Icons",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Authored crisp-edged icons on 9x9 and 7x7 grids for calls to action, disclosure rows and the locked badge; Lucide covers the rest.",
+      "html": "<div class=\"ds-icons\"><svg class=\"ds-px\" viewBox=\"0 0 9 9\" fill=\"currentColor\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 4h6v1H1zM5 2h1v1H5zM6 3h1v1H6zM7 4h1v1H7zM6 5h1v1H6zM5 6h1v1H5z\"/></svg><svg class=\"ds-px\" viewBox=\"0 0 9 9\" fill=\"currentColor\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M4 1h1v7H4zM1 4h7v1H1z\"/></svg><svg class=\"ds-px\" viewBox=\"0 0 9 9\" fill=\"currentColor\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 4h7v1H1z\"/></svg><span class=\"ds-badge-dither\"><span class=\"ds-dither\"></span><svg class=\"ds-px-sm\" viewBox=\"0 0 7 7\" fill=\"currentColor\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M2 0h3v1H2zM1 1h1v2H1zM5 1h1v2H5zM0 3h7v1H0zM0 4h3v2H0zM4 4h3v2H4zM0 6h7v1H0z\"/></svg>One-time payment</span></div>",
+      "css": ".ds-icons{display:flex;align-items:center;gap:20px;color:var(--ink);font-family:var(--font-geist-sans),system-ui,sans-serif;} .ds-px{width:18px;height:18px;} .ds-px-sm{width:14px;height:14px;} .ds-badge-dither{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:4px;border:1px solid var(--line-strong);font-size:13px;font-weight:500;} .ds-dither{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:color-mix(in srgb,var(--ink) 25%,transparent);mask-image:var(--dither-4);-webkit-mask-image:var(--dither-4);mask-size:8px 8px;-webkit-mask-size:8px 8px;}"
     }
   ],
   "narrative": {
     "northStar": "The 1-Bit Membership Card",
-    "overview": "Velour is a key, not a storefront: a member arrives from Discord, proves who they are, and goes back. The visual world is built to match that errand. It is grayscale, flat and quiet, set in Geist on a near-white or near-black ground that follows the visitor's system theme. Hairlines do the structural work; there is one container, one button pair and one floating shadow. Density is calm but not sparse, closer to a spec sheet than to a marketing page.\n\nThe personality lives in two bitmap devices and nowhere else. The white pixel cat, traced to its own 29 by 32 grid, is the brand's face. The 1-bit Bayer dither, the way monochrome pixel art made its grays, stands in for every gradient and marks anything that is waiting or locked. Geist Pixel speaks for the brand at display size, with smoothing turned off so its square edges stay square. Everything else is plain, legible UI.\n\nThis is a black-and-white first draft by the user's instruction. Semantic color roles already exist so a later color pass changes values, not components. Rejected outright in this world: eyebrow or kicker labels above headings, gradient text, hard offset shadows, and glass.",
+    "overview": "Velour is a key, not a storefront: a member arrives from Discord, proves who they are, and goes back. The visual world is built to match that errand. It is grayscale, flat and quiet, set in Geist on a near-white or near-black ground that follows the visitor's system theme. Hairlines do the structural work; there is one container, one button pair and one floating shadow. Density is calm but not sparse, closer to a spec sheet than to a marketing page.\n\nThe personality lives in two bitmap devices, plus a handful of pixel icons, and nowhere else. The white pixel cat, traced to its own 29 by 32 grid, is the brand's face. The 1-bit Bayer dither, the way monochrome pixel art made its grays, stands in for every gradient and marks anything that is waiting or locked. Geist Pixel speaks for the brand at display size, with smoothing turned off so its square edges stay square. Everything else is plain, legible UI.\n\nThis is a black-and-white first draft by the user's instruction. Semantic color roles already exist so a later color pass changes values, not components. Rejected outright in this world: eyebrow or kicker labels above headings, gradient text, hard offset shadows, and glass.",
     "keyCharacteristics": [
       "Grayscale only; meaning is carried by fill, icon and wording, never by color.",
       "Theme follows the system; `data-theme=\"light|dark\"` forces it on the page or any subtree.",
       "Hairline structure, one container style, one float shadow for overlays only.",
       "Sharp radius family (4/6/8px).",
-      "Pixel accents only: the mascot, the dither, and Geist Pixel at display size.",
+      "Pixel accents only: the mascot, the dither, Geist Pixel at 32px and up, and a small set of pixel icons where the pixel world speaks.",
       "Geist Mono for data only (UIDs, dates, numbers, tabular figures)."
     ],
     "rules": [
@@ -440,7 +480,7 @@
       },
       {
         "name": "The Pixel Restraint Rule",
-        "body": "Geist Pixel appears at 20px or more, on whole-pixel 4px steps, always uppercase, always through the pixel utility (smoothing off). The one exception is the small 16px wordmark. Never set body, labels or controls in it.",
+        "body": "Geist Pixel appears at 20px or more, on whole-pixel 4px steps, always through the pixel utility (smoothing off), with zero tracking. The one exception is the small 16px wordmark. The ladder is closed: 16 / 20 / 32px for the wordmark, 32 / 40 / 48 / 64px for display (pixel sm / md / lg / xl). The wordmark is uppercase; heads, numerals and closing lines at 32px or more are mixed case. Never set body, labels or controls in it.",
         "section": "typography"
       },
       {
@@ -463,7 +503,8 @@
       "**Do** keep every view to one filled primary button; everything else is secondary or quiet.",
       "**Do** carry state with fill plus icon plus words (solid = confirmed, dither = waiting/locked, outline = neutral).",
       "**Do** use the dither ramp (levels 2 to 14, 2px cells) wherever a fade is wanted.",
-      "**Do** set the mascot at heights that are multiples of 32 and pixel type on 4px steps at 20px or more.",
+      "**Do** set the mascot at heights that are multiples of 32 and pixel type on the closed ladder (16 / 20 / 32 / 40 / 48 / 64px).",
+      "**Do** mark an action that is not open yet with the pending button plus a note that says when it opens, never with a faded button.",
       "**Do** put UIDs, dates and amounts in Geist Mono with tabular figures.",
       "**Do** declare new color tokens on `:root, [data-theme]` with `light-dark()` so forced themes work on subtrees.",
       "**Do** keep reading text at 16px or more and give every field a visible label."
@@ -476,6 +517,7 @@
       "**Don't** nest panels.",
       "**Don't** introduce color in this draft; change token values in the color pass instead of adding literals to components.",
       "**Don't** set body text, labels or controls in Geist Pixel, or render it with smoothing on.",
+      "**Don't** animate pixel devices smoothly; motion moves in hard steps and stops under reduced motion.",
       "**Don't** use `faint` for text people need to read."
     ]
   }

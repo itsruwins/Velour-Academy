@@ -26,6 +26,11 @@ export const buttonVariants = cva(
         secondary:
           "border border-line-strong bg-surface text-ink hover:border-ink/40 hover:bg-raised",
         quiet: "text-ink-2 hover:bg-raised hover:text-ink",
+        // An action that exists but is not open yet. Waiting looks like dither plus
+        // words (never a faded slab), so the label keeps full contrast. Use with
+        // `disabled` and an aria-describedby note that says when it opens.
+        pending:
+          "isolate border border-line-strong text-ink disabled:not-aria-busy:opacity-100 disabled:cursor-not-allowed",
       },
       size: {
         md: "h-11 px-6 text-base",
@@ -69,9 +74,17 @@ export function Button({
       aria-busy={loading || undefined}
       {...props}
     >
+      {variant === "pending" ? (
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 rounded-[inherit] bg-ink/20 [mask-image:var(--dither-4)] [mask-size:calc(var(--px)*4)]"
+        />
+      ) : null}
       {loading ? (
         <>
-          <span className="invisible inline-flex items-center gap-2">{children}</span>
+          <span className="invisible inline-flex items-center gap-2">
+            {children}
+          </span>
           <span className="absolute inset-0 grid place-items-center">
             <PixelSpinner size={15} />
           </span>

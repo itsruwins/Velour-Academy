@@ -4,9 +4,19 @@ import { Mascot } from "@/features/shared/brand/components/mascot";
 import { Wordmark } from "@/features/shared/brand/components/wordmark";
 import { Badge } from "@/features/shared/ui/badge";
 import { Button } from "@/features/shared/ui/button";
-import { Dither, DitherRamp, type DitherLevel } from "@/features/shared/ui/dither";
+import {
+  Dither,
+  DitherRamp,
+  type DitherLevel,
+} from "@/features/shared/ui/dither";
 import { describedBy, Field, Input } from "@/features/shared/ui/field";
-import { DetailList, DetailRow, Panel, PanelBody, PanelHeader } from "@/features/shared/ui/panel";
+import {
+  DetailList,
+  DetailRow,
+  Panel,
+  PanelBody,
+  PanelHeader,
+} from "@/features/shared/ui/panel";
 import { PixelSpinner } from "@/features/shared/ui/pixel-spinner";
 import { Skeleton } from "@/features/shared/ui/skeleton";
 import { StateNotice } from "@/features/shared/ui/state-notice";
@@ -31,8 +41,16 @@ const typeScale = [
   ["text-4xl font-semibold", "40 / semibold", "Link your broker"],
   ["text-3xl font-semibold", "32 / semibold", "Learning library"],
   ["text-2xl font-semibold", "24 / semibold", "Account details"],
-  ["text-lg", "18 / lead", "Sign in with Discord, then link the broker account you registered through Velour."],
-  ["text-base", "16 / body", "Your UID is on the account page of your broker app. It is a number, usually 8 to 10 digits."],
+  [
+    "text-lg",
+    "18 / lead",
+    "Sign in with Discord, then link the broker account you registered through Velour.",
+  ],
+  [
+    "text-base",
+    "16 / body",
+    "Your UID is on the account page of your broker app. It is a number, usually 8 to 10 digits.",
+  ],
   ["text-sm text-ink-2", "14 / secondary", "Last checked a few seconds ago"],
   ["text-xs font-medium text-muted", "13 / label", "Broker"],
 ] as const;
@@ -40,7 +58,15 @@ const typeScale = [
 const pixelSizes = [64, 48, 32, 24, 16] as const;
 const ditherLevels: DitherLevel[] = [2, 4, 6, 8, 10, 12, 14];
 
-function Section({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
+function Section({
+  title,
+  note,
+  children,
+}: {
+  title: string;
+  note?: string;
+  children: ReactNode;
+}) {
   return (
     <section className="grid gap-8 border-t border-line py-16 first:border-t-0 [&>*]:min-w-0">
       <div className="grid max-w-[62ch] gap-2">
@@ -62,7 +88,9 @@ function BothThemes({ children }: { children: ReactNode }) {
           data-theme={theme}
           className="grid content-start gap-6 rounded-lg border border-line bg-canvas p-6 text-ink sm:p-8"
         >
-          <p className="text-xs font-medium text-muted">{theme === "light" ? "Light" : "Dark"}</p>
+          <p className="text-xs font-medium text-muted">
+            {theme === "light" ? "Light" : "Dark"}
+          </p>
           {children}
         </div>
       ))}
@@ -81,10 +109,13 @@ export function StyleguideView() {
       <div className="grid gap-6 pb-8 pt-10 sm:grid-cols-[auto_1fr] sm:items-end sm:gap-10">
         <Mascot size={128} label="Velour cat" />
         <div className="grid gap-3">
-          <h1 className="font-pixel text-5xl uppercase leading-none sm:text-[4rem]">Foundation</h1>
+          <h1 className="font-pixel text-pixel-lg uppercase sm:text-pixel-xl">
+            Foundation
+          </h1>
           <p className="max-w-[62ch] text-lg text-ink-2">
-            Black-and-white draft of Velour&rsquo;s tokens and building blocks. Geist for reading,
-            Geist Mono for data, Geist Pixel for the brand voice.
+            Black-and-white draft of Velour&rsquo;s tokens and building blocks.
+            Geist for reading, Geist Mono for data, Geist Pixel for the brand
+            voice.
           </p>
         </div>
       </div>
@@ -98,7 +129,9 @@ export function StyleguideView() {
             {[16, 32, 64, 96].map((size) => (
               <div key={size} className="grid justify-items-start gap-2">
                 <Mascot size={size} />
-                <span className="font-mono text-xs text-muted tabular-nums">{size}px</span>
+                <span className="font-mono text-xs text-muted tabular-nums">
+                  {size}px
+                </span>
               </div>
             ))}
           </div>
@@ -110,7 +143,10 @@ export function StyleguideView() {
         </BothThemes>
       </Section>
 
-      <Section title="Color" note="Grayscale only in this draft. Every pair meets WCAG AA for its use.">
+      <Section
+        title="Color"
+        note="Grayscale only in this draft. Every pair meets WCAG AA for its use."
+      >
         <BothThemes>
           <ul className="grid grid-cols-3 gap-3">
             {swatches.map(([token, use]) => (
@@ -135,22 +171,37 @@ export function StyleguideView() {
       >
         <div className="grid gap-5">
           {typeScale.map(([cls, meta, sample]) => (
-            <div key={meta} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:items-baseline sm:gap-6">
+            <div
+              key={meta}
+              className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:items-baseline sm:gap-6"
+            >
               <span className="font-mono text-xs text-muted">{meta}</span>
               <p className={`${cls} max-w-[62ch]`}>{sample}</p>
             </div>
           ))}
           <div className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:items-baseline sm:gap-6">
             <span className="font-mono text-xs text-muted">16 / mono data</span>
-            <p className="font-mono text-base tabular-nums">UID 40281977 · 2026-12-07 14:02</p>
+            <p className="font-mono text-base tabular-nums">
+              UID 40281977 · 2026-12-07 14:02
+            </p>
           </div>
         </div>
         <div className="grid gap-4 border-t border-line pt-8">
-          <p className="text-xs font-medium text-muted">Geist Pixel at whole-pixel sizes</p>
+          <p className="text-xs font-medium text-muted">
+            Geist Pixel at whole-pixel sizes
+          </p>
           {pixelSizes.map((size) => (
-            <div key={size} className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
-              <span className="w-12 shrink-0 font-mono text-xs text-muted tabular-nums">{size}</span>
-              <span className="font-pixel uppercase leading-none" style={{ fontSize: size }}>
+            <div
+              key={size}
+              className="flex flex-wrap items-baseline gap-x-6 gap-y-1"
+            >
+              <span className="w-12 shrink-0 font-mono text-xs text-muted tabular-nums">
+                {size}
+              </span>
+              <span
+                className="font-pixel uppercase leading-none"
+                style={{ fontSize: size }}
+              >
                 Velour 0123
               </span>
             </div>
@@ -184,6 +235,9 @@ export function StyleguideView() {
             <Button variant="secondary" disabled>
               Disabled
             </Button>
+            <Button variant="pending" disabled>
+              Opens soon
+            </Button>
             <span className="inline-flex items-center gap-2 text-sm text-ink-2">
               <PixelSpinner /> Checking with Bitunix
             </span>
@@ -197,7 +251,11 @@ export function StyleguideView() {
       >
         <BothThemes>
           <form className="grid gap-5" aria-label="Field examples">
-            <Field id={`uid-ok`} label="Bitunix UID" hint="Find it under Account in the Bitunix app.">
+            <Field
+              id={`uid-ok`}
+              label="Bitunix UID"
+              hint="Find it under Account in the Bitunix app."
+            >
               <Input
                 id="uid-ok"
                 inputMode="numeric"
@@ -220,7 +278,11 @@ export function StyleguideView() {
               />
             </Field>
             <Field id="disabled" label="Discord username">
-              <Input id="disabled" disabled defaultValue="Linked automatically" />
+              <Input
+                id="disabled"
+                disabled
+                defaultValue="Linked automatically"
+              />
             </Field>
           </form>
         </BothThemes>
@@ -284,15 +346,18 @@ export function StyleguideView() {
         </BothThemes>
       </Section>
 
-      <Section title="States" note="Every list and page ships its empty, locked, error and success states.">
+      <Section
+        title="States"
+        note="Every list and page ships its empty, locked, error and success states."
+      >
         <BothThemes>
           <StateNotice
             kind="locked"
             title="Premium material"
             actions={<Button size="sm">Unlock premium</Button>}
           >
-            A one-time purchase opens every premium lesson. Access starts once your payment is
-            confirmed.
+            A one-time purchase opens every premium lesson. Access starts once
+            your payment is confirmed.
           </StateNotice>
           <StateNotice
             kind="error"
@@ -314,7 +379,10 @@ export function StyleguideView() {
         </BothThemes>
       </Section>
 
-      <Section title="Loading" note="Skeletons match the shape of what they stand in for.">
+      <Section
+        title="Loading"
+        note="Skeletons match the shape of what they stand in for."
+      >
         <BothThemes>
           <div className="grid gap-3">
             <Skeleton className="h-6 w-2/5" />
@@ -334,11 +402,17 @@ export function StyleguideView() {
             {ditherLevels.map((level) => (
               <div key={level} className="grid gap-2">
                 <Dither level={level} className="h-16 rounded-sm text-ink" />
-                <span className="font-mono text-xs text-muted tabular-nums">{level}/16</span>
+                <span className="font-mono text-xs text-muted tabular-nums">
+                  {level}/16
+                </span>
               </div>
             ))}
           </div>
-          <DitherRamp dense="bottom" steps={7} className="h-32 rounded-sm text-ink" />
+          <DitherRamp
+            dense="bottom"
+            steps={7}
+            className="h-32 rounded-sm text-ink"
+          />
         </BothThemes>
       </Section>
     </div>

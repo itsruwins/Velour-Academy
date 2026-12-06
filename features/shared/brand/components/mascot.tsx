@@ -13,9 +13,14 @@ type MascotProps = {
   /** Accessible name. Omit when the mascot sits next to text that already names Velour. */
   label?: string;
   className?: string;
+  /** Closes the eyes briefly every few seconds. Off under reduced motion. */
+  blink?: boolean;
 };
 
-export function Mascot({ size = 32, label, className }: MascotProps) {
+// The two eye gaps (columns 18 and 23, rows 11-13), filled in to close the eyes.
+const EYELIDS = "M18 11h1v3h-1zM23 11h1v3h-1z";
+
+export function Mascot({ size = 32, label, className, blink = false }: MascotProps) {
   const width = (size * MASCOT_GRID.width) / MASCOT_GRID.height;
 
   return (
@@ -32,6 +37,12 @@ export function Mascot({ size = 32, label, className }: MascotProps) {
       focusable="false"
     >
       <path d={CAT_PATH} />
+      {blink ? (
+        <path
+          d={EYELIDS}
+          className="opacity-0 motion-safe:animate-[px-blink_7s_linear_infinite]"
+        />
+      ) : null}
     </svg>
   );
 }

@@ -1,0 +1,482 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T00:00:00Z",
+  "title": "Design System: Velour",
+  "extensions": {
+    "colorMeta": {
+      "action": {
+        "role": "primary",
+        "displayName": "Ink Black / Paper White",
+        "canonical": "var(--ink) via --action",
+        "tonalRamp": [
+          "#111111",
+          "#232323",
+          "#363636",
+          "#4a4a4a",
+          "#6b6b6b",
+          "#a3a3a3",
+          "#cfcfcf",
+          "#f2f2f2"
+        ],
+        "note": "Alias of ink in the grayscale draft; the color pass replaces this value."
+      },
+      "action-ink": {
+        "role": "primary",
+        "displayName": "Action Ink",
+        "canonical": "var(--canvas) via --action-ink",
+        "tonalRamp": [
+          "#111111",
+          "#232323",
+          "#363636",
+          "#4a4a4a",
+          "#6b6b6b",
+          "#a3a3a3",
+          "#cfcfcf",
+          "#f2f2f2"
+        ],
+        "note": "Text on the primary fill; alias of canvas."
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Paper Ground",
+        "canonical": "light-dark(#fafafa, #0a0a0a)",
+        "tonalRamp": [
+          "#111111",
+          "#232323",
+          "#363636",
+          "#4a4a4a",
+          "#6b6b6b",
+          "#a3a3a3",
+          "#cfcfcf",
+          "#f2f2f2"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Card Stock",
+        "canonical": "light-dark(#ffffff, #121212)",
+        "tonalRamp": [
+          "#111111",
+          "#232323",
+          "#363636",
+          "#4a4a4a",
+          "#6b6b6b",
+          "#a3a3a3",
+          "#cfcfcf",
+          "#f2f2f2"
+        ]
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Lifted Gray",
+        "canonical": "light-dark(#f2f2f2, #1a1a1a)",
+        "tonalRamp": [
+          "#111111",
+          "#232323",
+          "#363636",
+          "#4a4a4a",
+          "#6b6b6b",
+          "#a3a3a3",
+          "#cfcfcf",
+          "#f2f2f2"
+        ]
+      },
+      "sunken": {
+        "role": "neutral",
+        "displayName": "Recessed Gray",
+        "canonical": "light-dark(#ededed, #050505)",
+        "tonalRamp": [
+          "#111111",
+          "#232323",
+          "#363636",
+          "#4a4a4a",
+          "#6b6b6b",
+          "#a3a3a3",
+          "#cfcfcf",
+          "#f2f2f2"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "light-dark(#111111, #ededed)",
+        "tonalRamp": [
+          "#111111",
+          "#232323",
+          "#363636",
+          "#4a4a4a",
+          "#6b6b6b",
+          "#a3a3a3",
+          "#cfcfcf",
+          "#f2f2f2"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Second Ink",
+        "canonical": "light-dark(#4a4a4a, #b4b4b4)",
+        "tonalRamp": [
+          "#111111",
+          "#232323",
+          "#363636",
+          "#4a4a4a",
+          "#6b6b6b",
+          "#a3a3a3",
+          "#cfcfcf",
+          "#f2f2f2"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Graphite",
+        "canonical": "light-dark(#6b6b6b, #8f8f8f)",
+        "tonalRamp": [
+          "#111111",
+          "#232323",
+          "#363636",
+          "#4a4a4a",
+          "#6b6b6b",
+          "#a3a3a3",
+          "#cfcfcf",
+          "#f2f2f2"
+        ]
+      },
+      "faint": {
+        "role": "neutral",
+        "displayName": "Faint Graphite",
+        "canonical": "light-dark(#a3a3a3, #5c5c5c)",
+        "tonalRamp": [
+          "#111111",
+          "#232323",
+          "#363636",
+          "#4a4a4a",
+          "#6b6b6b",
+          "#a3a3a3",
+          "#cfcfcf",
+          "#f2f2f2"
+        ],
+        "note": "Decoration only; below text contrast."
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "light-dark(#e6e6e6, #232323)",
+        "tonalRamp": [
+          "#111111",
+          "#232323",
+          "#363636",
+          "#4a4a4a",
+          "#6b6b6b",
+          "#a3a3a3",
+          "#cfcfcf",
+          "#f2f2f2"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Control Line",
+        "canonical": "light-dark(#cfcfcf, #363636)",
+        "tonalRamp": [
+          "#111111",
+          "#232323",
+          "#363636",
+          "#4a4a4a",
+          "#6b6b6b",
+          "#a3a3a3",
+          "#cfcfcf",
+          "#f2f2f2"
+        ]
+      },
+      "danger": {
+        "role": "semantic",
+        "displayName": "Danger",
+        "canonical": "var(--ink) via --danger",
+        "tonalRamp": [
+          "#111111",
+          "#232323",
+          "#363636",
+          "#4a4a4a",
+          "#6b6b6b",
+          "#a3a3a3",
+          "#cfcfcf",
+          "#f2f2f2"
+        ],
+        "note": "Grayscale alias in this draft."
+      },
+      "success": {
+        "role": "semantic",
+        "displayName": "Success",
+        "canonical": "var(--ink) via --success",
+        "tonalRamp": [
+          "#111111",
+          "#232323",
+          "#363636",
+          "#4a4a4a",
+          "#6b6b6b",
+          "#a3a3a3",
+          "#cfcfcf",
+          "#f2f2f2"
+        ],
+        "note": "Grayscale alias in this draft."
+      }
+    },
+    "typographyMeta": {
+      "display-pixel": {
+        "displayName": "Display Pixel",
+        "purpose": "One brand-voice heading, 48-64px, uppercase, smoothing off."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "VELOUR in Geist Pixel at 16/20/32px, beside the mascot."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page headlines, 48px (40px small screens)."
+      },
+      "headline-sm": {
+        "displayName": "Headline Small",
+        "purpose": "Headline step for small screens."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings, 24-32px."
+      },
+      "panel-title": {
+        "displayName": "Panel Title",
+        "purpose": "Heading inside a panel header."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The sentence under a headline."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All reading text; 16px floor; 52-62ch."
+      },
+      "secondary": {
+        "displayName": "Secondary",
+        "purpose": "Labels, hints, errors, panel descriptions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Badges and meta; sentence case."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "UIDs, dates, numbers in Geist Mono with tabular figures."
+      }
+    },
+    "shadows": [
+      {
+        "name": "float",
+        "value": "0 1px 2px rgb(0 0 0 / 0.06), 0 12px 32px -12px rgb(0 0 0 / 0.22)",
+        "purpose": "Menus, popovers, dialogs only. Panels use hairlines."
+      },
+      {
+        "name": "focus-ring-field",
+        "value": "0 0 0 1px var(--ink)",
+        "purpose": "Field focus: added outside the ink border. Error uses the same ring in var(--danger)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Default for control state transitions (150ms)."
+      },
+      {
+        "name": "ease-in-out-quart",
+        "value": "cubic-bezier(0.76, 0, 0.24, 1)",
+        "purpose": "Declared for symmetric movement; not yet used by a component."
+      },
+      {
+        "name": "press",
+        "value": "scale(0.97) over 75ms on :active",
+        "purpose": "Button feedback on pointer-down."
+      },
+      {
+        "name": "px-chase",
+        "value": "800ms linear infinite, 100ms stagger over 8 cells",
+        "purpose": "Pixel spinner; stops under reduced motion."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animations and transitions collapse to 0.01ms",
+        "purpose": "Global honor of prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ],
+    "pixel": {
+      "unit": "2px",
+      "ditherLevels": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "ditherMatrix": "4x4 Bayer, n/16 cells on, CSS masks --dither-N",
+      "mascotGrid": "29x32, heights in multiples of 32",
+      "pixelTypeSteps": "4px, 20px minimum (16px small wordmark only)"
+    },
+    "theming": {
+      "mode": "system via color-scheme: light dark",
+      "force": "data-theme=\"light|dark\" on <html> or any subtree",
+      "declaration": ":root, [data-theme] because light-dark() resolves where declared",
+      "themeColor": {
+        "light": "#fafafa",
+        "dark": "#0a0a0a"
+      }
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single filled action in a view.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Link broker</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 24px;border-radius:6px;font:500 16px/1 var(--font-geist-sans),system-ui,sans-serif;border:1px solid transparent;cursor:pointer;transition:background-color 150ms cubic-bezier(0.16,1,0.3,1),border-color 150ms cubic-bezier(0.16,1,0.3,1),color 150ms cubic-bezier(0.16,1,0.3,1),transform 150ms cubic-bezier(0.16,1,0.3,1);} .ds-btn:active{transform:scale(0.97);transition-duration:75ms;} .ds-btn:focus-visible{outline:2px solid var(--action);outline-offset:2px;} .ds-btn-primary{background:var(--action);color:var(--action-ink);} .ds-btn-primary:hover{background:color-mix(in srgb,var(--action) 85%,transparent);}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Every other action; outlined on surface.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\">Cancel</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 24px;border-radius:6px;font:500 16px/1 var(--font-geist-sans),system-ui,sans-serif;border:1px solid transparent;cursor:pointer;transition:background-color 150ms cubic-bezier(0.16,1,0.3,1),border-color 150ms cubic-bezier(0.16,1,0.3,1),color 150ms cubic-bezier(0.16,1,0.3,1),transform 150ms cubic-bezier(0.16,1,0.3,1);} .ds-btn:active{transform:scale(0.97);transition-duration:75ms;} .ds-btn:focus-visible{outline:2px solid var(--action);outline-offset:2px;} .ds-btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--line-strong);} .ds-btn-secondary:hover{background:var(--raised);border-color:color-mix(in srgb,var(--ink) 40%,transparent);}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Toolbar and icon buttons only.",
+      "html": "<button class=\"ds-btn ds-btn-quiet\" aria-label=\"Next\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 24px;border-radius:6px;font:500 16px/1 var(--font-geist-sans),system-ui,sans-serif;border:1px solid transparent;cursor:pointer;transition:background-color 150ms cubic-bezier(0.16,1,0.3,1),border-color 150ms cubic-bezier(0.16,1,0.3,1),color 150ms cubic-bezier(0.16,1,0.3,1),transform 150ms cubic-bezier(0.16,1,0.3,1);} .ds-btn:active{transform:scale(0.97);transition-duration:75ms;} .ds-btn:focus-visible{outline:2px solid var(--action);outline-offset:2px;} .ds-btn-quiet{background:transparent;color:var(--ink-2);width:44px;padding:0;} .ds-btn-quiet:hover{background:var(--raised);color:var(--ink);}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "48px field with a visible label above and hint or error below.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-uid\">Bitunix UID</label><input id=\"ds-uid\" class=\"ds-input\" placeholder=\"40281977\"><p class=\"ds-hint\">A number, usually 8 to 10 digits.</p></div>",
+      "css": ".ds-field{display:grid;gap:8px;max-width:360px;font-family:var(--font-geist-sans),system-ui,sans-serif;} .ds-label{font-size:14px;font-weight:500;color:var(--ink);} .ds-input{height:48px;padding:0 14px;border-radius:6px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:16px;transition:border-color 150ms cubic-bezier(0.16,1,0.3,1),box-shadow 150ms cubic-bezier(0.16,1,0.3,1);} .ds-input::placeholder{color:var(--muted);} .ds-input:hover{border-color:color-mix(in srgb,var(--ink) 40%,transparent);} .ds-input:focus-visible{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);} .ds-hint{margin:0;font-size:14px;color:var(--muted);}"
+    },
+    {
+      "name": "Badges",
+      "kind": "chip",
+      "refersTo": "badge-solid",
+      "description": "Solid = confirmed, dither = waiting or locked, outline = neutral; always with an icon or word.",
+      "html": "<div class=\"ds-badges\"><span class=\"ds-badge ds-badge-solid\">Verified</span><span class=\"ds-badge ds-badge-dither\"><span class=\"ds-dither\"></span>Pending</span><span class=\"ds-badge ds-badge-outline\">Free</span></div>",
+      "css": ".ds-badges{display:flex;gap:8px;font-family:var(--font-geist-sans),system-ui,sans-serif;} .ds-badge{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:4px;font-size:13px;font-weight:500;white-space:nowrap;} .ds-badge-solid{background:var(--ink);color:var(--canvas);} .ds-badge-outline{border:1px solid var(--line-strong);color:var(--ink-2);} .ds-badge-dither{border:1px solid var(--line-strong);color:var(--ink);} .ds-dither{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:color-mix(in srgb,var(--ink) 25%,transparent);mask-image:var(--dither-4);-webkit-mask-image:var(--dither-4);mask-size:8px 8px;-webkit-mask-size:8px 8px;}"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "The one container: surface, hairline, 8px radius, header with at most one control. Never nested.",
+      "html": "<section class=\"ds-panel\"><header class=\"ds-panel-head\"><h2>Account details</h2><p>Linked through Velour's referral.</p></header><dl class=\"ds-rows\"><div><dt>Broker</dt><dd>Bitunix</dd></div><div><dt>UID</dt><dd class=\"ds-mono\">40281977</dd></div></dl></section>",
+      "css": ".ds-panel{border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-family:var(--font-geist-sans),system-ui,sans-serif;max-width:520px;} .ds-panel-head{padding:20px 24px;border-bottom:1px solid var(--line);} .ds-panel-head h2{margin:0;font-size:18px;font-weight:600;letter-spacing:-0.01em;} .ds-panel-head p{margin:4px 0 0;font-size:14px;color:var(--muted);} .ds-rows{margin:0;padding:0 24px;} .ds-rows div{display:grid;grid-template-columns:10rem 1fr;gap:24px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line);} .ds-rows div:first-child{border-top:0;} .ds-rows dt{font-size:14px;color:var(--muted);} .ds-rows dd{margin:0;font-size:16px;} .ds-mono{font-family:var(--font-geist-mono),ui-monospace,monospace;font-variant-numeric:tabular-nums;}"
+    },
+    {
+      "name": "Locked State Notice",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Empty/locked/error/success share one shape; locked puts dither behind the icon tile.",
+      "html": "<div class=\"ds-notice\"><span class=\"ds-tile\"><span class=\"ds-tile-dither\"></span><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"16\" r=\"1\"/><rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M7 10V7a5 5 0 0 1 10 0v3\"/></svg></span><p class=\"ds-notice-title\">Premium material</p><p class=\"ds-notice-body\">Unlock it with a one-time payment. Access opens once the payment is confirmed.</p></div>",
+      "css": ".ds-notice{display:flex;flex-direction:column;align-items:flex-start;gap:16px;font-family:var(--font-geist-sans),system-ui,sans-serif;color:var(--ink);max-width:52ch;} .ds-tile{position:relative;isolation:isolate;display:grid;place-items:center;width:40px;height:40px;overflow:hidden;border-radius:6px;border:1px solid var(--line-strong);background:var(--surface);} .ds-tile-dither{position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--ink) 30%,transparent);mask-image:var(--dither-4);-webkit-mask-image:var(--dither-4);mask-size:8px 8px;-webkit-mask-size:8px 8px;} .ds-notice-title{margin:0;font-size:16px;font-weight:600;} .ds-notice-body{margin:-10px 0 0;font-size:16px;line-height:1.6;color:var(--ink-2);}"
+    },
+    {
+      "name": "Dither Ramp",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Stepped fade from whole Bayer bands (levels 2 to 14), used instead of gradients.",
+      "html": "<div class=\"ds-ramp\"><i style=\"--m:var(--dither-2)\"></i><i style=\"--m:var(--dither-4)\"></i><i style=\"--m:var(--dither-8)\"></i><i style=\"--m:var(--dither-10)\"></i><i style=\"--m:var(--dither-12)\"></i><i style=\"--m:var(--dither-14)\"></i></div>",
+      "css": ".ds-ramp{display:flex;flex-direction:column;height:112px;color:color-mix(in srgb,var(--ink) 70%,transparent);} .ds-ramp i{flex:1;background:currentColor;mask-image:var(--m);-webkit-mask-image:var(--m);mask-size:8px 8px;-webkit-mask-size:8px 8px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The 1-Bit Membership Card",
+    "overview": "Velour is a key, not a storefront: a member arrives from Discord, proves who they are, and goes back. The visual world is built to match that errand. It is grayscale, flat and quiet, set in Geist on a near-white or near-black ground that follows the visitor's system theme. Hairlines do the structural work; there is one container, one button pair and one floating shadow. Density is calm but not sparse, closer to a spec sheet than to a marketing page.\n\nThe personality lives in two bitmap devices and nowhere else. The white pixel cat, traced to its own 29 by 32 grid, is the brand's face. The 1-bit Bayer dither, the way monochrome pixel art made its grays, stands in for every gradient and marks anything that is waiting or locked. Geist Pixel speaks for the brand at display size, with smoothing turned off so its square edges stay square. Everything else is plain, legible UI.\n\nThis is a black-and-white first draft by the user's instruction. Semantic color roles already exist so a later color pass changes values, not components. Rejected outright in this world: eyebrow or kicker labels above headings, gradient text, hard offset shadows, and glass.",
+    "keyCharacteristics": [
+      "Grayscale only; meaning is carried by fill, icon and wording, never by color.",
+      "Theme follows the system; `data-theme=\"light|dark\"` forces it on the page or any subtree.",
+      "Hairline structure, one container style, one float shadow for overlays only.",
+      "Sharp radius family (4/6/8px).",
+      "Pixel accents only: the mascot, the dither, and Geist Pixel at display size.",
+      "Geist Mono for data only (UIDs, dates, numbers, tabular figures)."
+    ],
+    "rules": [
+      {
+        "name": "The Monochrome Meaning Rule",
+        "body": "No state is told by color alone. Confirmed is a solid fill with an icon, waiting or locked is dither with an icon, error is a stronger border plus an alert icon and a sentence. This holds after color arrives.",
+        "section": "colors"
+      },
+      {
+        "name": "The Swap-Not-Rewrite Rule",
+        "body": "Components reference `action`, `danger` and `success`, never a literal gray, so the planned color pass is a token change. That pass draws on the user's purple pixel-arcade reference; the taste skill installed in this project bans violet and lavender as a page's own color, so resolve that conflict with the user before the pass starts.",
+        "section": "colors"
+      },
+      {
+        "name": "The Declared-Where-Resolved Rule",
+        "body": "Color tokens are declared on `:root` and again on every `[data-theme]` element, because `light-dark()` resolves where the property is declared. Any new color token follows the same pattern.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sixteen Floor Rule",
+        "body": "Text people read is 16px or larger. 14px and 13px are for labels and meta only.",
+        "section": "typography"
+      },
+      {
+        "name": "The Pixel Restraint Rule",
+        "body": "Geist Pixel appears at 20px or more, on whole-pixel 4px steps, always uppercase, always through the pixel utility (smoothing off). The one exception is the small 16px wordmark. Never set body, labels or controls in it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ledger Rule",
+        "body": "Geist Mono is for data, not decoration. If a value is not a number, ID or date, it is not mono.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline-First Rule",
+        "body": "If a surface sits in the page flow, it gets a 1px line, not a shadow. A shadow means \"this is floating over something\".",
+        "section": "elevation"
+      },
+      {
+        "name": "The Stepped Fade Rule",
+        "body": "Fades are built from whole dither bands (sparse to dense, levels 2 to 14 of 16), never from CSS gradients.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep every view to one filled primary button; everything else is secondary or quiet.",
+      "**Do** carry state with fill plus icon plus words (solid = confirmed, dither = waiting/locked, outline = neutral).",
+      "**Do** use the dither ramp (levels 2 to 14, 2px cells) wherever a fade is wanted.",
+      "**Do** set the mascot at heights that are multiples of 32 and pixel type on 4px steps at 20px or more.",
+      "**Do** put UIDs, dates and amounts in Geist Mono with tabular figures.",
+      "**Do** declare new color tokens on `:root, [data-theme]` with `light-dark()` so forced themes work on subtrees.",
+      "**Do** keep reading text at 16px or more and give every field a visible label."
+    ],
+    "donts": [
+      "**Don't** put eyebrow or kicker labels above headings.",
+      "**Don't** use gradient text or CSS gradient fades.",
+      "**Don't** use hard offset shadows, or any shadow on in-flow surfaces; the float shadow is for overlays only.",
+      "**Don't** use glass or backdrop blur.",
+      "**Don't** nest panels.",
+      "**Don't** introduce color in this draft; change token values in the color pass instead of adding literals to components.",
+      "**Don't** set body text, labels or controls in Geist Pixel, or render it with smoothing on.",
+      "**Don't** use `faint` for text people need to read."
+    ]
+  }
+}

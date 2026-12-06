@@ -610,7 +610,21 @@ confirmed decision without asking.
   Free-material eligibility           OPEN: PDF says every authenticated account; this brief says eligible
                                       linked accounts. Ask before Phase 7
 
-  Bitunix activity data source        OPEN: flagged in the PDF. Ask before Phase 6
+  Bitunix activity data source        Bitunix linking waits for the official Bitunix API (credentials and docs still
+                                      to be supplied). The Brokers page shows Bitunix as "not open yet"; the
+                                      admin-approved list (claim_bitunix_uid) is not used (decided 2026-12-07)
+
+  Broker linking (Phase 6)            Errante and FPG use the Discord bot's link_errante_uid / link_fpg_uid from the
+                                      server, so one verification counts for the website and Discord; the Discord ID
+                                      comes from the member's profile, the server ID from DISCORD_GUILD_ID. Links are
+                                      mirrored into broker_accounts and logged in qualification_history and
+                                      audit_logs. One live account per broker per member; 10 failed tries per hour
+                                      pause the form (decided 2026-12-07)
+
+  Broker schema change (Phase 6)      Applied 2026-12-07 with approval, migration broker_accounts_fpg_and_unique_links:
+                                      'fpg' allowed in broker_accounts and qualification_history; unique indexes on
+                                      live (broker, broker_uid) and live (profile_id, broker). No functions, policies
+                                      or triggers changed
 
   Landing page (Phase 3)              Ledger layout, chosen on the Impeccable decision page (2026-12-07). One
                                       action: Sign in with Discord (disabled until Phase 4). No Discord invite

@@ -1,19 +1,12 @@
 import type { Metadata } from "next";
+import { BrokersView } from "@/features/app/brokers/components/brokers-view";
+import { getBrokerLinks } from "@/features/app/brokers/data";
 import { requireMember } from "@/features/shared/auth/data";
-import { PendingSection } from "@/features/shared/ui/pending-section";
 
 export const metadata: Metadata = { title: "Brokers" };
 
 export default async function BrokersPage() {
-  await requireMember("/brokers");
-  return (
-    <PendingSection
-      title="Brokers"
-      intro="Link the Bitunix, Errante or FPG account you opened through Velour."
-      notice={{
-        title: "Broker linking isn’t open yet",
-        body: "It opens in a later update. Your dashboard will show the account once it’s linked.",
-      }}
-    />
-  );
+  const user = await requireMember("/brokers");
+  const result = await getBrokerLinks(user.id);
+  return <BrokersView result={result} />;
 }

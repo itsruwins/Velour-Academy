@@ -1,36 +1,34 @@
-/** Broker IDs as stored in broker_accounts.broker, with the names members know. */
-const BROKER_NAMES: Record<string, string> = {
-  bitunix: "Bitunix",
-  errante: "Errante",
-  fpg: "FPG",
-};
+import {
+  BROKER_ORDER,
+  type BrokerId,
+  type BrokerLinks,
+} from "@/features/app/brokers/model";
 
-export function brokerName(broker: string) {
-  return BROKER_NAMES[broker] ?? broker;
-}
+export { brokerName } from "@/features/app/brokers/model";
 
-export type BrokerLink = {
-  broker: string;
-  status: "active" | "pending" | "revoked";
+/** The one broker line the dashboard shows. */
+export type BrokerSummary = {
+  broker: BrokerId;
+  state: "linked" | "paused" | "removed";
 };
 
 export type MembershipStatus =
   | {
       ok: true;
-      broker: BrokerLink | null;
+      broker: BrokerSummary | null;
       premium: "active" | "revoked" | null;
     }
   | { ok: false };
 
-const BROKER_ORDER = ["active", "pending", "revoked"] as const;
+const STATE_ORDER = ["linked", "paused", "removed"] as const;
 
-/** The link that says most about access: an active one beats pending, pending beats revoked. */
+/** The link that says most about access: linked beats paused, paused beats removed. */
 export function primaryBrokerLink(
-  rows: { broker: string; status: string }[],
-): BrokerLink | null {
-  for (const status of BROKER_ORDER) {
-    const row = rows.find((r) => r.status === status);
-    if (row) return { broker: row.broker, status };
+  links: Extract<BrokerLinks, { ok: true }>["links"],
+): BrokerSummary | null {
+  for (const state of STATE_ORDER) {
+    const broker = BROKER_ORDER.find((b) => links[b].state === state);
+    if (broker) return { broker, state };
   }
   return null;
 }

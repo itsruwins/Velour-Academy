@@ -61,11 +61,11 @@ function StatusLedger({
         <StatusRow
           label="Broker account"
           badge={<Badge tone="dither">Not linked</Badge>}
-          action={<RowAction href="/brokers">View</RowAction>}
+          action={<RowAction href="/brokers">Link account</RowAction>}
         >
           No broker account linked yet.
         </StatusRow>
-      ) : broker.status === "active" ? (
+      ) : broker.state === "linked" ? (
         <StatusRow
           label="Broker account"
           badge={<Badge tone="solid">Linked</Badge>}
@@ -73,13 +73,14 @@ function StatusLedger({
         >
           Your {brokerName(broker.broker)} account is linked.
         </StatusRow>
-      ) : broker.status === "pending" ? (
+      ) : broker.state === "paused" ? (
         <StatusRow
           label="Broker account"
-          badge={<Badge tone="dither">Checking</Badge>}
-          action={<RowAction href="/brokers">View</RowAction>}
+          badge={<Badge tone="outline">Paused</Badge>}
+          action={<RowAction href="/brokers">Verify again</RowAction>}
         >
-          The Velour team is checking your {brokerName(broker.broker)} account.
+          Your {brokerName(broker.broker)} link is paused. Verify again once
+          your account is active.
         </StatusRow>
       ) : (
         <StatusRow
@@ -144,8 +145,7 @@ function StatusRow({ label, badge, action, children }: StatusRowProps) {
   );
 }
 
-// Actions say "View" while Brokers and Premium aren't open; restore "Link account" and
-// "See premium" when Phases 6 and 8 ship those pages.
+// Premium says "View" until Phase 8 opens checkout; then it becomes "See premium".
 function RowAction({ href, children }: { href: string; children: ReactNode }) {
   return (
     <Link

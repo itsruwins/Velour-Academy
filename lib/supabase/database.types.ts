@@ -1,6 +1,9 @@
 // Generated from the Velour Academy Supabase schema (public) on 2026-12-07, then
-// trimmed to what the app reads so far (profiles, broker_accounts, premium_access).
+// trimmed to what the app uses so far. Phase 6 added the broker tables, the
+// Discord bot's verification tables (read only) and its two linking functions.
 // Regenerate in full when a phase needs more tables (materials, purchases).
+// Insert/Update are `never` where the app never writes; the browser can't write
+// any of these tables anyway (RLS), so writes go through lib/supabase/admin.ts.
 
 export type Json =
   | string
@@ -28,6 +31,111 @@ export type Database = {
           updated_at: string;
           verification_method: string | null;
           verified_at: string | null;
+        };
+        Insert: {
+          account_name?: string | null;
+          broker: string;
+          broker_uid: string;
+          created_at?: string;
+          id?: string;
+          profile_id: string;
+          status?: string;
+          updated_at?: string;
+          verification_method?: string | null;
+          verified_at?: string | null;
+        };
+        Update: {
+          account_name?: string | null;
+          status?: string;
+          verification_method?: string | null;
+          verified_at?: string | null;
+        };
+        Relationships: [];
+      };
+      qualification_history: {
+        Row: {
+          broker: string;
+          broker_account_id: string | null;
+          broker_uid: string;
+          created_at: string;
+          effective_at: string | null;
+          event_type: string;
+          id: string;
+          metadata: Json | null;
+          profile_id: string | null;
+          qualification_status: string;
+          qualified_at: string | null;
+          source: string;
+        };
+        Insert: {
+          broker: string;
+          broker_account_id?: string | null;
+          broker_uid: string;
+          created_at?: string;
+          effective_at?: string | null;
+          event_type: string;
+          id?: string;
+          metadata?: Json | null;
+          profile_id?: string | null;
+          qualification_status: string;
+          qualified_at?: string | null;
+          source: string;
+        };
+        Update: never;
+        Relationships: [];
+      };
+      audit_logs: {
+        Row: {
+          action: string;
+          actor_id: string | null;
+          created_at: string;
+          entity_id: string | null;
+          entity_type: string | null;
+          id: string;
+          ip_address: unknown;
+          metadata: Json | null;
+          user_agent: string | null;
+          user_id: string | null;
+        };
+        Insert: {
+          action: string;
+          actor_id?: string | null;
+          entity_id?: string | null;
+          entity_type?: string | null;
+          metadata?: Json | null;
+          user_id?: string | null;
+        };
+        Update: never;
+        Relationships: [];
+      };
+      // The Discord bot's Errante links. Read only here; written by link_errante_uid.
+      discord_verifications: {
+        Row: {
+          discord_id: string;
+          discord_username: string;
+          errante_uid: number;
+          guild_id: string;
+          last_seen_at: string;
+          revoked_at: string | null;
+          role_active: boolean;
+          verified_at: string;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+      // The Discord bot's FPG links. Read only here; written by link_fpg_uid.
+      fpg_verifications: {
+        Row: {
+          client_key: string;
+          discord_id: string;
+          discord_username: string;
+          fpg_uid: number;
+          guild_id: string;
+          last_seen_at: string;
+          revoked_at: string | null;
+          role_active: boolean;
+          verified_at: string;
         };
         Insert: never;
         Update: never;
@@ -98,6 +206,9 @@ export type Database = {
       };
       is_active_user: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
+      // Service role only. Shared with the Discord bot (see features/app/brokers).
+      link_errante_uid: { Args: LinkUidArgs; Returns: Json };
+      link_fpg_uid: { Args: LinkUidArgs; Returns: Json };
     };
     Enums: {
       premium_access_status: "active" | "revoked";
@@ -106,6 +217,14 @@ export type Database = {
     };
     CompositeTypes: { [_ in never]: never };
   };
+};
+
+type LinkUidArgs = {
+  p_uid: string;
+  p_name: string;
+  p_discord_id: string;
+  p_discord_username: string;
+  p_guild_id: string;
 };
 
 export type Profile = Database["public"]["Tables"]["profiles"]["Row"];

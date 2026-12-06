@@ -1,11 +1,16 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/features/shared/auth/data";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
+import { countRecentFailures, getBrokerLinks } from "./data";
 import {
   BROKER_NAMES,
+  GATE_FAILED_TRIES,
+  hasLinkedBroker,
+  LINK_FAILED_ACTION,
   isLinkSuccess,
   parseLinkResult,
   rejectionMessage,
@@ -27,7 +32,7 @@ import { parseAccountName, parseBrokerUid } from "./validation";
 // Failed tries per member per hour before the form pauses. Stops guessing
 // UID-and-name pairs against the referral lists.
 const MAX_FAILED_TRIES_PER_HOUR = 10;
-const FAILED_ACTION = "BROKER_LINK_FAILED";
+const UNVERIFIED_SIGN_IN = "/sign-in?error=unverified";
 
 const RPC: Record<LinkableBroker, "link_errante_uid" | "link_fpg_uid"> = {
   errante: "link_errante_uid",
@@ -105,22 +110,45 @@ async function linkBroker(
     );
   }
 
+  // Decided on the server, never from the form: a member with no verified broker
+  // (and not an admin) is at the gate, with fewer tries and a sign-out at the end.
+  const links = await getBrokerLinks(user.id);
+  if (!links.ok) return unavailable();
+  const atGate = user.role !== "admin" && !hasLinkedBroker(links.links);
+  const limit = atGate ? GATE_FAILED_TRIES : MAX_FAILED_TRIES_PER_HOUR;
+
   const admin = createAdminClient();
-  const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
-  const { count, error: countError } = await admin
-    .from("audit_logs")
-    .select("id", { count: "exact", head: true })
-    .eq("user_id", user.id)
-    .eq("action", FAILED_ACTION)
-    .gte("created_at", since);
-  if (countError) return unavailable();
-  if ((count ?? 0) >= MAX_FAILED_TRIES_PER_HOUR) {
+  const failures = await countRecentFailures(user.id);
+  if (failures === null) return unavailable();
+  if (failures >= limit) {
+    if (atGate) await signOutUnverified();
     return {
       status: "rejected",
       values,
       message: "Too many tries in the last hour. Wait an hour, then try again.",
     };
   }
+
+  /** Logs a failed check; at the gate, the last allowed failure signs the member out. */
+  const reject = async (message: string, result: string) => {
+    await admin.from("audit_logs").insert({
+      actor_id: user.id,
+      user_id: user.id,
+      action: LINK_FAILED_ACTION,
+      entity_type: "broker_account",
+      metadata: { broker, result },
+    });
+    const used = failures + 1;
+    if (atGate && used >= limit) await signOutUnverified();
+    // The link screen shows tries left; re-render it with the new count.
+    if (atGate) refresh();
+    return {
+      status: "rejected" as const,
+      values,
+      message,
+      triesLeft: atGate ? limit - used : undefined,
+    };
+  };
 
   const { data, error } = await admin.rpc(RPC[broker], {
     p_uid: uid.value,
@@ -136,18 +164,7 @@ async function linkBroker(
 
   const result = parseLinkResult(data);
   if (!isLinkSuccess(result)) {
-    await admin.from("audit_logs").insert({
-      actor_id: user.id,
-      user_id: user.id,
-      action: FAILED_ACTION,
-      entity_type: "broker_account",
-      metadata: { broker, result: result.status },
-    });
-    return {
-      status: "rejected",
-      values,
-      message: rejectionMessage(broker, result),
-    };
+    return reject(rejectionMessage(broker, result), result.status);
   }
 
   const saved = await recordLink(admin, {
@@ -158,11 +175,10 @@ async function linkBroker(
     discordResult: result.status,
   });
   if (saved === "uid_taken") {
-    return {
-      status: "rejected",
-      values,
-      message: rejectionMessage(broker, { status: "uid_taken" }),
-    };
+    return reject(
+      rejectionMessage(broker, { status: "uid_taken" }),
+      "uid_taken",
+    );
   }
   if (saved === "error") {
     // The bot link is in place; trying again returns "already linked" and saves it here.
@@ -171,8 +187,23 @@ async function linkBroker(
     );
   }
 
+  // Through the gate: straight into the member area.
+  if (atGate) redirect("/dashboard");
   refresh();
   return { status: "linked", already: result.status === "already_linked" };
+}
+
+/** "Not now" on the link screen: sign out, with the register-first warning. */
+export async function leaveLinkGate() {
+  const supabase = await createClient();
+  await supabase.auth.signOut();
+  redirect("/sign-in?error=unlinked");
+}
+
+async function signOutUnverified(): Promise<never> {
+  const supabase = await createClient();
+  await supabase.auth.signOut();
+  redirect(UNVERIFIED_SIGN_IN);
 }
 
 type Admin = ReturnType<typeof createAdminClient>;

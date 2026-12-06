@@ -44,7 +44,10 @@ export function SignInView({ searchParams }: { searchParams: SearchParams }) {
                 <DetailRow label="From Discord">
                   Your Discord ID, username, avatar and email address.
                 </DetailRow>
-                <DetailRow label="Next">You land on your dashboard.</DetailRow>
+                <DetailRow label="Next">
+                  You link the broker account you opened through Velour, then
+                  land on your dashboard.
+                </DetailRow>
               </DetailList>
             </div>
           </div>
@@ -83,7 +86,13 @@ async function SignInPanel({ searchParams }: { searchParams: SearchParams }) {
     <div className="mt-10 grid gap-6">
       {error ? (
         <StateNotice
-          kind={error === "disabled" ? "locked" : "error"}
+          kind={
+            error === "disabled" ||
+            error === "unverified" ||
+            error === "unlinked"
+              ? "locked"
+              : "error"
+          }
           title={SIGN_IN_ERRORS[error].title}
           live
         >

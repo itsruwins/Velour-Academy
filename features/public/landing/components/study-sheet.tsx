@@ -1,3 +1,4 @@
+import { graphSheet } from "@/features/shared/ui/graph-sheet";
 import { cn } from "@/lib/utils";
 
 /*
@@ -207,8 +208,7 @@ type StudySheetProps = {
   className?: string;
 };
 
-const shell =
-  "bg-graph rounded-xl border border-paper-line px-6 pt-5 pb-6 text-ink shadow-[0_1px_2px_rgb(0_0_0/0.05),0_24px_48px_-24px_rgb(0_0_0/0.28)] sm:px-8 sm:pt-7";
+const shell = cn(graphSheet, "px-6 pt-5 pb-6 sm:px-8 sm:pt-7");
 
 export function StudySheet({ variant, className }: StudySheetProps) {
   if (variant === "value-area") {

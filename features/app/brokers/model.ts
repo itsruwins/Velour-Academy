@@ -36,6 +36,17 @@ export type BrokerLink =
   | { state: "removed"; uid: string }
   | { state: "none" };
 
+/** True when at least one broker account is verified and holding its role. */
+export function hasLinkedBroker(links: Record<BrokerId, BrokerLink>) {
+  return BROKER_ORDER.some((broker) => links[broker].state === "linked");
+}
+
+/** Failed checks a member gets per hour on the link screen; the last one signs them out. */
+export const GATE_FAILED_TRIES = 3;
+
+/** audit_logs action written for every failed broker check. */
+export const LINK_FAILED_ACTION = "BROKER_LINK_FAILED";
+
 export type BrokerLinks =
   { ok: true; links: Record<BrokerId, BrokerLink> } | { ok: false };
 
@@ -52,7 +63,13 @@ export type LinkFormState =
       values: LinkFormValues;
     }
   // The broker check ran and said no; the message says why without naming anyone else.
-  | { status: "rejected"; message: string; values: LinkFormValues }
+  | {
+      status: "rejected";
+      message: string;
+      values: LinkFormValues;
+      /** Only on the link screen: tries left before the member is signed out. */
+      triesLeft?: number;
+    }
   | { status: "error"; message: string; values: LinkFormValues }
   | { status: "signed-out"; values: LinkFormValues };
 

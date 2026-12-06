@@ -2,11 +2,11 @@ import "server-only";
 
 import { getBrokerLinks } from "@/features/app/brokers/data";
 import { createClient } from "@/lib/supabase/server";
-import { primaryBrokerLink, type MembershipStatus } from "./model";
+import type { MembershipStatus } from "./model";
 
 /**
  * The member's broker links (the same view as the Brokers page) and their
- * premium access, read through RLS. Call after requireMember().
+ * premium access, read through RLS. Call after requireLinkedMember().
  */
 export async function getMembershipStatus(
   userId: string,
@@ -22,10 +22,9 @@ export async function getMembershipStatus(
   ]);
 
   if (!brokers.ok || premium.error) return { ok: false };
-
   return {
     ok: true,
-    broker: primaryBrokerLink(brokers.links),
+    links: brokers.links,
     premium: premium.data?.status ?? null,
   };
 }

@@ -1,6 +1,7 @@
 import "server-only";
 
 import { notFound, redirect } from "next/navigation";
+import { connection } from "next/server";
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import type { CurrentUser } from "./model";
@@ -12,6 +13,9 @@ import type { CurrentUser } from "./model";
  * Deduplicated per request; call it from components inside <Suspense>.
  */
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
+  // Supabase's session check reads the clock (Date.now). Waiting for the request
+  // first keeps that read out of the prerender, as Cache Components requires.
+  await connection();
   const supabase = await createClient();
   const { data, error } = await supabase.auth.getClaims();
   const userId = data?.claims?.sub;

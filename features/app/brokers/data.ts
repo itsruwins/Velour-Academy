@@ -3,7 +3,12 @@ import "server-only";
 import { cache } from "react";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
-import type { BrokerId, BrokerLink, BrokerLinks } from "./model";
+import {
+  LINK_FAILED_ACTION,
+  type BrokerId,
+  type BrokerLink,
+  type BrokerLinks,
+} from "./model";
 
 type AccountRow = {
   broker: string;
@@ -92,6 +97,23 @@ export const getBrokerLinks = cache(
     };
   },
 );
+
+/**
+ * The member's failed broker checks in the last hour, from audit_logs (no member
+ * read policy, so the secret key, filtered to their own user ID). Null on error.
+ */
+export async function countRecentFailures(
+  userId: string,
+): Promise<number | null> {
+  const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+  const { count, error } = await createAdminClient()
+    .from("audit_logs")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId)
+    .eq("action", LINK_FAILED_ACTION)
+    .gte("created_at", since);
+  return error ? null : (count ?? 0);
+}
 
 function linkFrom(
   rows: AccountRow[],

@@ -21,7 +21,14 @@ const nameHints: Record<LinkableBroker, string> = {
   fpg: "The account name, as it appears on your FPG account.",
 };
 
-export function BrokerLinkForm({ broker }: { broker: LinkableBroker }) {
+export function BrokerLinkForm({
+  broker,
+  returnTo = "/brokers",
+}: {
+  broker: LinkableBroker;
+  /** Where "Sign in again" comes back to when the session has ended. */
+  returnTo?: string;
+}) {
   const [state, action] = useActionState(actions[broker], initial);
   const name = BROKER_NAMES[broker];
   const uidId = `${broker}-uid`;
@@ -79,11 +86,18 @@ export function BrokerLinkForm({ broker }: { broker: LinkableBroker }) {
           {state.status === "rejected" || state.status === "error" ? (
             <FormProblem>{state.message}</FormProblem>
           ) : null}
+          {state.status === "rejected" && state.triesLeft ? (
+            <p className="mt-2 pl-[1.375rem] text-ink-2">
+              {state.triesLeft === 1
+                ? "1 try left. After that you’ll be signed out."
+                : `${state.triesLeft} tries left. After that you’ll be signed out.`}
+            </p>
+          ) : null}
           {state.status === "signed-out" ? (
             <FormProblem>
               Your session ended.{" "}
               <Link
-                href="/sign-in?next=%2Fbrokers"
+                href={`/sign-in?next=${encodeURIComponent(returnTo)}`}
                 className="underline underline-offset-4"
               >
                 Sign in again

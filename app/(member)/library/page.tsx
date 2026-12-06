@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { requireMember } from "@/features/shared/auth/data";
+import { requireLinkedMember } from "@/features/app/brokers/gate";
 import { PendingSection } from "@/features/shared/ui/pending-section";
 
 export const metadata: Metadata = { title: "Library" };
 
 export default async function LibraryPage() {
-  await requireMember("/library");
+  await requireLinkedMember("/library");
   return (
     <PendingSection
       title="Library"

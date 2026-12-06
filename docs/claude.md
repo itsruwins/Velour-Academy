@@ -608,7 +608,8 @@ confirmed decision without asking.
                                       Outlook and Journal are deferred (confirmed 2026-12-07)
 
   Free-material eligibility           OPEN: PDF says every authenticated account; this brief says eligible
-                                      linked accounts. Ask before Phase 7
+                                      linked accounts. Ask before Phase 7. Since the broker gate, everyone past
+                                      sign-in except admins has a verified link, which may settle it
 
   Bitunix activity data source        Bitunix linking waits for the official Bitunix API (credentials and docs still
                                       to be supplied). The Brokers page shows Bitunix as "not open yet"; the
@@ -620,6 +621,17 @@ confirmed decision without asking.
                                       mirrored into broker_accounts and logged in qualification_history and
                                       audit_logs. One live account per broker per member; 10 failed tries per hour
                                       pause the form (decided 2026-12-07)
+
+  Broker gate (before Phase 7)        Reverses the brief/PDF rule "broker verification decides eligibility, not
+                                      sign-in". Every member except admins must hold a verified broker link (Errante
+                                      or FPG; Bitunix is locked out until its API) before any member page opens.
+                                      Without one they land on /link (requireLinkedMember in features/app/brokers/
+                                      gate.ts). On /link a member gets 3 failed checks an hour; the third signs them
+                                      out to /sign-in?error=unverified. "Not now, sign out" goes to
+                                      /sign-in?error=unlinked. Both warnings say to register through Velour's IB
+                                      link and to ask the team on Discord for it, until the IB links are supplied.
+                                      Paused or removed links don't pass. The 14 bot-linked members pass
+                                      automatically (approved by the client 2026-12-07)
 
   Broker schema change (Phase 6)      Applied 2026-12-07 with approval, migration broker_accounts_fpg_and_unique_links:
                                       'fpg' allowed in broker_accounts and qualification_history; unique indexes on

@@ -55,6 +55,17 @@ export const SIGN_IN_ERRORS = {
     title: "Your profile couldn't be loaded",
     body: "Try signing in again. If it keeps happening, contact the Velour team on Discord.",
   },
+  // Sent by the broker link screen (features/app/brokers): Velour is for members
+  // who opened a broker account through its IB link. Until the IB links are
+  // supplied, the team shares them on Discord (decided 2026-12-07).
+  unverified: {
+    title: "Register through Velour’s IB link first",
+    body: "We couldn’t verify a broker account opened through Velour. Open your Errante or FPG account through Velour’s IB link (ask the team on Discord for it), then sign in again.",
+  },
+  unlinked: {
+    title: "Velour needs a verified broker account",
+    body: "Members link an Errante or FPG account opened through Velour’s IB link. No account yet? Ask the team on Discord for the link, register, then sign in again.",
+  },
   disabled: {
     title: "This account has been disabled",
     body: "You can't open member pages with it. Contact the Velour team on Discord if you think this is a mistake.",

@@ -11,6 +11,7 @@ const MEMBER_PATHS = [
   "/premium",
   "/settings",
   "/admin",
+  "/link",
 ];
 
 function isMemberPath(pathname: string) {

@@ -19,7 +19,7 @@ export function HeroStack() {
           id="hero-title"
           className="mx-auto max-w-[14ch] font-display text-display-lg text-balance sm:max-w-[18ch] sm:text-display-xl"
         >
-          Learn how markets move, with traders on Discord.
+          Learn how markets move, trade with conviction.
         </h1>
         <p className="mx-auto mt-6 max-w-[34rem] text-lg text-ink-2 sm:text-xl">
           A trading community with a free study library for members, written in

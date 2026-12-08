@@ -39,7 +39,7 @@
     The one colour: the red of the Velour study sheets. For chart marks and
     handwritten chart notes (point of control, a key level), never for UI chrome.
   */
-  --accent: light-dark(#d4372a, #f0604f);
+  --accent: light-dark(#9a4fbf, #b86fd6);
 
   /* Graph paper: the ground of the drawn study sheets. */
   --paper: light-dark(#fbfaf7, #141414);

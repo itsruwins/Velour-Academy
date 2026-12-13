@@ -8,7 +8,7 @@ const rows: Row[] = [
   {
     name: "Library",
     description:
-      "Market lessons, guides, cheat sheets and notes, from reading a candle to understanding CPI, PCE and NFP.",
+      "Lessons on macroeconomics, statistical data, orderflow and options flow, with guides, cheat sheets and notes.",
     access: <Badge>Free for members</Badge>,
   },
   {

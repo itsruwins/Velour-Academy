@@ -230,6 +230,25 @@
     }
   }
 
+  /* A landing lens's chart notes draw in from the left when the lens changes. */
+  @keyframes lens-draw {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  /* The lens's words settle in from a slight blur. */
+  @keyframes lens-text {
+    from {
+      opacity: 0;
+      filter: blur(4px);
+      translate: 0 4px;
+    }
+  }
+
   /* The mascot's eyes close for a fifth of a second near the end of each cycle. */
   @keyframes px-blink {
     0%,

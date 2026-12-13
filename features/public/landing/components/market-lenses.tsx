@@ -32,7 +32,7 @@ const LENSES: Lens[] = [
     sheetTitle: "The CPI release",
     sheetNote: "inflation came in hot",
     tells:
-      "The drop starts at 8:30, when the inflation report comes in above forecast. Hotter inflation makes rate cuts less likely, so buyers step back.",
+      "The drop starts at 8:30, when the inflation report comes in above forecast. Hotter inflation means higher rates for longer, so yields and the dollar rise, and gold, which pays no interest, falls.",
     covers: [
       "CPI, PCE and NFP",
       "Interest rates and the Fed",
@@ -42,12 +42,17 @@ const LENSES: Lens[] = [
   {
     id: "stats",
     name: "Statistical data",
-    question: "Was it a big move?",
-    sheetTitle: "A normal CPI day?",
-    sheetNote: "the drop stops at −1σ",
+    question: "How stretched was it?",
+    sheetTitle: "Extreme long exposure",
+    sheetNote: "COT z-score +2.1 going in",
     tells:
-      "Here, past CPI days moved about 45 points either way. The drop stops right on that line, a common place for a move to run out.",
-    covers: ["Averages, ranges and σ", "Seasonality", "Reading probabilities"],
+      "Going in, money managers were at extreme long exposure in gold: a COT z-score of +2.1, a COT score of 92 out of 100. When the dollar and 10-year yields jumped on the print, those longs had to sell.",
+    covers: [
+      "Gold COT score",
+      "Z-scores",
+      "The dollar index (DXY)",
+      "Treasury yields",
+    ],
   },
   {
     id: "orderflow",
@@ -64,9 +69,9 @@ const LENSES: Lens[] = [
     name: "Options flow",
     question: "Where did it go next?",
     sheetTitle: "Drawn to the strike",
-    sheetNote: "most open interest at 5,000",
+    sheetNote: "most open interest at 3,800",
     tells:
-      "The 5,000 strike holds the most open options. As dealers adjust their hedges through the afternoon, price drifts back to it and settles there.",
+      "The 3,800 strike holds the most open gold options. As dealers adjust their hedges through the afternoon, price drifts back to it and settles there.",
     covers: [
       "Open interest and strikes",
       "Gamma and dealer hedging",
@@ -75,10 +80,11 @@ const LENSES: Lens[] = [
   },
 ];
 
-// The example session: 15-minute bars from 8:00 to 13:45 (New York time).
+// The example session: gold (XAU/USD) on a CPI day, 15-minute bars from 8:00
+// to 13:45, New York time.
 const CLOSES = [
-  5004, 5006, 4996, 4984, 4975, 4968, 4962, 4964, 4961, 4967, 4974, 4972, 4980,
-  4986, 4983, 4990, 4994, 4997, 4995, 4999, 5001, 4998, 5000, 5001,
+  3838, 3842, 3826, 3810, 3798, 3789, 3781, 3784, 3779, 3786, 3792, 3790, 3795,
+  3799, 3796, 3801, 3803, 3800, 3798, 3801, 3802, 3799, 3800, 3801,
 ];
 // Contracts traded per bar, and market buys minus market sells per bar.
 const VOLUME = [
@@ -89,18 +95,48 @@ const DELTA = [
   120, 80, -1800, -1400, -900, -700, -300, 400, 900, 700, 500, -100, 600, 450,
   -200, 380, 300, 250, -150, 200, 120, -90, 60, 40,
 ];
+// The dollar index and the 10-year Treasury yield (%) over the same bars.
+const DXY = [
+  99.12, 99.1, 99.42, 99.58, 99.66, 99.72, 99.78, 99.76, 99.8, 99.74, 99.7,
+  99.71, 99.68, 99.66, 99.67, 99.64, 99.62, 99.63, 99.64, 99.62, 99.61, 99.63,
+  99.62, 99.62,
+];
+const US10Y = [
+  4.18, 4.18, 4.26, 4.29, 4.3, 4.31, 4.31, 4.3, 4.31, 4.29, 4.27, 4.27, 4.26,
+  4.25, 4.25, 4.24, 4.23, 4.23, 4.23, 4.22, 4.22, 4.22, 4.22, 4.22,
+];
+// Money managers' net position in gold from the latest COT report, as a
+// z-score (standard deviations from its average) and a 0-100 COT score.
+const COT_Z = 2.1;
+
+// The terms Velour uses for COT positioning, by z-score band: [from, to, name].
+const EXPOSURE_ZONES: [number, number, string][] = [
+  [-3, -2, "extreme short exposure"],
+  [-2, -1, "short exposure"],
+  [-1, 1, "neutral"],
+  [1, 2, "long exposure"],
+  [2, 3, "extreme long exposure"],
+];
+
+function exposureName(z: number) {
+  const zone = EXPOSURE_ZONES.find(([from, to]) => z >= from && z < to);
+  return zone
+    ? zone[2]
+    : z >= 3
+      ? "extreme long exposure"
+      : "extreme short exposure";
+}
 const RELEASE_BAR = 2;
-const PRE_RELEASE = 5006;
-const SIGMA = 45;
-const STRIKE = 5000;
+const STRIKE = 3800;
 // Open interest by strike, in the same made-up units.
 const OPEN_INTEREST: [number, number][] = [
-  [4960, 16],
-  [4970, 20],
-  [4980, 26],
-  [4990, 34],
-  [5000, 66],
-  [5010, 28],
+  [3780, 16],
+  [3790, 22],
+  [3800, 66],
+  [3810, 30],
+  [3820, 24],
+  [3830, 18],
+  [3840, 14],
 ];
 
 // Chart geometry, in viewBox units.
@@ -111,8 +147,8 @@ const RIGHT = 556;
 const TOP = 26;
 const BOTTOM = 226;
 // Headroom above the session high for the chart notes.
-const P_MAX = 5025;
-const P_MIN = 4950;
+const P_MAX = 3860;
+const P_MIN = 3770;
 const DELTA_MID = 280;
 const DELTA_HALF = 28;
 const STEP = (RIGHT - LEFT) / (CLOSES.length - 1);
@@ -145,17 +181,15 @@ function lensReading(lens: LensId, i: number) {
       if (i < RELEASE_BAR) return "Before the CPI release";
       if (i === RELEASE_BAR) return "The CPI release bar";
       return `${(i - RELEASE_BAR) * 15} min after CPI`;
-    case "stats": {
-      const z = (CLOSES[i] - PRE_RELEASE) / SIGMA;
-      return `${z > 0 ? "+" : z < 0 ? "−" : ""}${Math.abs(z).toFixed(1)}σ from before CPI`;
-    }
+    case "stats":
+      return `DXY ${DXY[i].toFixed(2)} · 10Y ${US10Y[i].toFixed(2)}%`;
     case "orderflow":
       return `Delta ${signed.format(DELTA[i]).replace("-", "−")}`;
     case "options": {
       const d = CLOSES[i] - STRIKE;
       return d === 0
-        ? "On the 5,000 strike"
-        : `${points.format(Math.abs(d))} pts ${d < 0 ? "below" : "above"} the strike`;
+        ? "On the 3,800 strike"
+        : `$${points.format(Math.abs(d))} ${d < 0 ? "below" : "above"} the strike`;
     }
   }
 }
@@ -189,62 +223,118 @@ function LensLayer({ lens }: { lens: LensId }) {
           8:30 CPI: 0.4% vs 0.3% expected
         </text>
         <text x={rx + 12} y={TOP + 46} className={cn(note, "fill-current")}>
-          rate cuts look less likely
+          yields and the dollar up, gold down
         </text>
       </g>
     );
   }
 
   if (lens === "stats") {
-    const low = PRE_RELEASE - SIGMA;
+    // The COT gauge sits in the right margin: z from −3 (bottom) to +3 (top),
+    // in five exposure zones. The reading's own zone is in the accent.
+    const zx = RIGHT + 34;
+    const zy = (z: number) => TOP + ((3 - z) / 6) * (BOTTOM - TOP);
     return (
       <g className={draw}>
-        <defs>
-          <linearGradient id="lens-sigma-band" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor="var(--accent)" stopOpacity="0" />
-            <stop offset="0.35" stopColor="var(--accent)" stopOpacity="0.07" />
-            <stop offset="1" stopColor="var(--accent)" stopOpacity="0.1" />
-          </linearGradient>
-        </defs>
-        <rect
-          x={x(RELEASE_BAR - 0.5)}
-          y={TOP}
-          width={RIGHT - x(RELEASE_BAR - 0.5)}
-          height={y(low) - TOP}
-          fill="url(#lens-sigma-band)"
-        />
+        {EXPOSURE_ZONES.map(([from, to]) => {
+          const current = COT_Z >= from && COT_Z < to;
+          return (
+            <rect
+              key={from}
+              x={zx - 10}
+              y={zy(to)}
+              width="20"
+              height={zy(from) - zy(to)}
+              className={
+                current
+                  ? "fill-accent opacity-20"
+                  : Math.abs(from) >= 2 || Math.abs(to) >= 3
+                    ? "fill-current opacity-10"
+                    : from === -1
+                      ? "fill-none"
+                      : "fill-current opacity-[0.05]"
+              }
+            />
+          );
+        })}
         <line
-          x1={x(RELEASE_BAR - 0.5)}
-          x2={RIGHT}
-          y1={y(low)}
-          y2={y(low)}
-          className="stroke-accent"
-          strokeWidth="2"
-          strokeDasharray="6 6"
-        />
-        <line
-          x1={LEFT}
-          x2={RIGHT}
-          y1={y(PRE_RELEASE)}
-          y2={y(PRE_RELEASE)}
+          x1={zx}
+          x2={zx}
+          y1={zy(3)}
+          y2={zy(-3)}
           className="stroke-current opacity-40"
           strokeWidth="1.5"
-          strokeDasharray="2 5"
         />
+        {[1, -1].map((z) => (
+          <line
+            key={z}
+            x1={zx - 4}
+            x2={zx + 4}
+            y1={zy(z)}
+            y2={zy(z)}
+            className="stroke-current opacity-30"
+            strokeWidth="1.5"
+          />
+        ))}
+        {[2, 0, -2].map((z) => (
+          <g key={z}>
+            <line
+              x1={zx - 6}
+              x2={zx + 6}
+              y1={zy(z)}
+              y2={zy(z)}
+              className="stroke-current opacity-40"
+              strokeWidth="1.5"
+            />
+            <text
+              x={zx + 12}
+              y={zy(z) + 5}
+              className={cn(axisLabel, "opacity-55")}
+            >
+              {z > 0 ? `+${z}` : z < 0 ? `−${-z}` : "0"}
+            </text>
+          </g>
+        ))}
         <text
-          x={RIGHT}
-          y={y(low) + 30}
+          x={zx}
+          y={zy(3) - 10}
+          textAnchor="middle"
+          className={cn(axisLabel, "opacity-55")}
+        >
+          COT z
+        </text>
+        <circle cx={zx} cy={zy(COT_Z)} r="7" className="fill-accent" />
+        <text
+          x={zx - 18}
+          y={zy(COT_Z) + 8}
           textAnchor="end"
           className={cn(note, "fill-accent")}
         >
-          −1σ, a typical CPI-day low
+          {exposureName(COT_Z)}
+        </text>
+
+        <StripLine series={DXY} />
+        <StripLine series={US10Y} dashed />
+        <text
+          x={RIGHT + 10}
+          y={stripY(DXY, DXY.length - 1) + 5}
+          className={cn(axisLabel, "opacity-70")}
+        >
+          DXY
         </text>
         <text
-          x={x(9)}
-          y={y(PRE_RELEASE) - 10}
-          className={cn(note, "fill-current")}
+          x={RIGHT + 10}
+          y={stripY(US10Y, US10Y.length - 1) + 5}
+          className={cn(axisLabel, "opacity-70")}
         >
-          price before the release
+          10Y
+        </text>
+        <text
+          x={x(RELEASE_BAR) + 10}
+          y={DELTA_MID - DELTA_HALF - 10}
+          className={cn(note, "fill-accent")}
+        >
+          dollar and yields jump
         </text>
       </g>
     );
@@ -319,22 +409,52 @@ function LensLayer({ lens }: { lens: LensId }) {
       ))}
       <text
         x={RIGHT + 14}
-        y={y(4960) + 34}
+        y={y(3780) + 30}
         className={cn(axisLabel, "opacity-55")}
       >
         OI
       </text>
-      <text x={x(3)} y={y(STRIKE) - 10} className={cn(note, "fill-accent")}>
-        5,000: the biggest strike
-      </text>
+      {/* Above the line where price has settled on it, clear of the drop. */}
       <text
-        x={x(12)}
-        y={y(CLOSES[15]) + 40}
-        className={cn(note, "fill-current")}
+        x={RIGHT - 4}
+        y={y(STRIKE) - 14}
+        textAnchor="end"
+        className={cn(note, "fill-accent")}
       >
+        3,800: biggest strike
+      </text>
+      <text x={x(13)} y={y(STRIKE) + 40} className={cn(note, "fill-current")}>
         pulled back to it
       </text>
     </g>
+  );
+}
+
+/** A series scaled to fill the strip under the price. */
+function stripY(series: number[], i: number) {
+  const min = Math.min(...series);
+  const max = Math.max(...series);
+  return (
+    DELTA_MID + DELTA_HALF - ((series[i] - min) / (max - min)) * 2 * DELTA_HALF
+  );
+}
+
+function StripLine({ series, dashed }: { series: number[]; dashed?: boolean }) {
+  const d = series
+    .map(
+      (_, i) =>
+        `${i === 0 ? "M" : "L"}${x(i).toFixed(1)} ${stripY(series, i).toFixed(1)}`,
+    )
+    .join(" ");
+  return (
+    <path
+      d={d}
+      fill="none"
+      className="stroke-current opacity-70"
+      strokeWidth="2"
+      strokeLinejoin="round"
+      strokeDasharray={dashed ? "6 5" : undefined}
+    />
   );
 }
 
@@ -405,7 +525,7 @@ function SessionChart({ lens, label }: { lens: Lens; label: string }) {
         }}
       >
         {/* Price axis */}
-        {[4960, 4980, 5000].map((p) => (
+        {[3780, 3800, 3820, 3840].map((p) => (
           <text
             key={p}
             x={LEFT - 14}
@@ -436,8 +556,8 @@ function SessionChart({ lens, label }: { lens: Lens; label: string }) {
           className="stroke-current opacity-20"
           strokeWidth="1"
         />
-        {lens.id !== "orderflow" ? <VolumeStrip /> : null}
-        {lens.id === "orderflow" ? (
+        {lens.id === "macro" || lens.id === "options" ? <VolumeStrip /> : null}
+        {lens.id === "stats" ? null : lens.id === "orderflow" ? (
           <text
             x={LEFT - 14}
             y={DELTA_MID + 5}
